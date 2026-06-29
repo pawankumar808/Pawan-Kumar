@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UI/UX Design</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<style>
+    *{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:sans-serif;
+}
+
+body{
+background:#050312;
+color:white;
+min-height:100vh;
+overflow-x:hidden;
+}
+
+.ring{
+position:absolute;
+width:1200px;
+height:1200px;
+border:8px solid #ffc400;
+border-radius:50%;
+top:-250px;
+left:50%;
+transform:translateX(-50%);
+box-shadow:0 0 50px #ffc400;
+z-index:-1;
+}
+
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:30px 100px;
+}
+
+nav ul{
+display:flex;
+gap:40px;
+list-style:none;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+}
+
+.hero{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:50px 100px;
+}
+
+.left{
+width:45%;
+}
+
+.left h1{
+font-size:80px;
+line-height:1;
+margin-bottom:20px;
+}
+
+.left p{
+color:#bdbdbd;
+font-size:18px;
+margin-bottom:30px;
+}
+
+button{
+padding:15px 40px;
+border:none;
+border-radius:40px;
+background:#8e44ff;
+color:white;
+cursor:pointer;
+font-size:18px;
+box-shadow:0 0 20px #8e44ff;
+}
+
+.cards{
+display:flex;
+gap:20px;
+margin-top:50px;
+}
+
+.card{
+padding:20px;
+border:1px solid rgba(255,255,255,.2);
+background:rgba(255,255,255,.05);
+border-radius:15px;
+backdrop-filter:blur(10px);
+}
+
+.right{
+display:flex;
+gap:30px;
+}
+
+.phone{
+width:260px;
+height:520px;
+background:#111;
+border-radius:40px;
+padding:25px;
+border:2px solid #7a2fff;
+box-shadow:0 0 40px #7a2fff;
+}
+
+.top{
+height:25px;
+width:120px;
+background:#000;
+margin:auto;
+border-radius:30px;
+}
+
+.balance{
+background:linear-gradient(135deg,#8e44ff,#6c3fff);
+padding:20px;
+border-radius:20px;
+margin-top:25px;
+}
+
+.graph{
+height:150px;
+margin-top:30px;
+border-radius:20px;
+background:linear-gradient(
+180deg,
+transparent,
+rgba(138,43,226,.5)
+);
+}
+
+.second{
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+}
+
+.circle{
+width:180px;
+height:180px;
+border-radius:50%;
+border:12px solid #8e44ff;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:40px;
+font-weight:bold;
+box-shadow:0 0 30px #8e44ff;
+}
+
+.stats{
+margin-top:30px;
+width:100%;
+}
+
+.stats div{
+background:#1b1435;
+padding:15px;
+border-radius:12px;
+margin-bottom:12px;
+}
+
+@media(max-width:1000px){
+
+.hero{
+flex-direction:column;
+gap:50px;
+}
+
+.left,
+.right{
+width:100%;
+}
+
+.left h1{
+font-size:60px;
+}
+
+nav{
+padding:20px;
+}
+
+.hero{
+padding:20px;
+}
+}
+
+
+
+
+
+/* Tablet */
+@media (max-width: 1024px){
+
+.hero{
+    flex-direction: column;
+    text-align: center;
+    padding: 30px;
+}
+
+.left{
+    width:100%;
+}
+
+.right{
+    margin-top:40px;
+    justify-content:center;
+    flex-wrap:wrap;
+}
+
+.cards{
+    justify-content:center;
+    flex-wrap:wrap;
+}
+
+nav{
+    padding:20px 30px;
+}
+
+}
+
+/* Mobile */
+@media (max-width:768px){
+
+nav ul{
+    display:none;
+}
+
+.left h1{
+    font-size:48px;
+}
+
+.left p{
+    font-size:16px;
+}
+
+.right{
+    flex-direction:column;
+    align-items:center;
+}
+
+.phone{
+    width:90%;
+    max-width:300px;
+    height:auto;
+    min-height:500px;
+}
+
+.cards{
+    flex-direction:column;
+}
+
+.card{
+    width:100%;
+}
+
+.ring{
+    width:700px;
+    height:700px;
+    top:-120px;
+}
+
+}
+
+/* Small Mobile */
+@media (max-width:480px){
+
+.left h1{
+    font-size:38px;
+}
+
+button{
+    width:100%;
+}
+
+.hero{
+    padding:15px;
+}
+
+.phone{
+    width:100%;
+}
+
+.ring{
+    width:500px;
+    height:500px;
+}
+
+}
+
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    overflow-x:hidden;
+}
+
+button:hover{
+    transform:translateY(-3px);
+    transition:.3s;
+}
+
+.card:hover,
+.phone:hover{
+    transform:translateY(-8px);
+    transition:.4s;
+}
+</style>
+
+<body>
+
+<div class="ring"></div>
+
+<nav>
+<div class="logo">Pawan Kumar</div>
+
+<ul>
+<li><a href="#">Home</a></li>
+<li><a href="#">About</a></li>
+<li><a href="#">Services</a></li>
+<li><a href="#">Projects</a></li>
+<li><a href="#">Contact</a></li>
+</ul>
+
+<i class="fa-solid fa-bars menu"></i>
+</nav>
+
+<section class="hero">
+
+<div class="left">
+
+<h1>UI/UX<br>Design</h1>
+
+<p>
+Building intuitive and user friendly
+digital experiences.
+</p>
+
+<button>Get Started</button>
+
+<div class="cards">
+
+<div class="card">
+<i class="fa-solid fa-user"></i>
+<h4>User Research</h4>
+</div>
+
+<div class="card">
+<i class="fa-solid fa-pen-ruler"></i>
+<h4>Wireframing</h4>
+</div>
+
+<div class="card">
+<i class="fa-solid fa-mobile-screen"></i>
+<h4>Prototyping</h4>
+</div>
+
+</div>
+
+</div>
+
+<div class="right">
+
+<div class="phone">
+<div class="top"></div>
+
+<div class="balance">
+<h3>Total Balance</h3>
+<h2>$8,420</h2>
+</div>
+
+<div class="graph"></div>
+
+</div>
+
+<div class="phone second">
+
+<div class="circle">
+75%
+</div>
+
+<div class="stats">
+<div>Strength</div>
+<div>Income</div>
+<div>Expenses</div>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<script>
+    document.querySelector("button")
+.addEventListener("click",()=>{
+
+alert("Welcome To UI/UX Design");
+
+});
+</script>
+</body>
+</html>

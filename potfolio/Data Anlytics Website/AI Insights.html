@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en"> 
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Advanced AI Dashboard</title>
+
+<!-- Chart.js CDN -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+     
+:root{
+    --bg:#0b1220;
+    --panel:#111a2e;
+    --card:#16213a;
+    --text:#e5e7eb;
+    --accent:#38bdf8;
+}
+
+.light{
+    --bg:#f1f5f9;
+    --panel:#ffffff;
+    --card:#e2e8f0;
+    --text:#0f172a;
+    --accent:#2563eb;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:var(--bg);
+    color:var(--text);
+    display:flex;
+    height:100vh;
+    overflow:hidden;
+} 
+
+/* SIDEBAR */
+ .sidebar{
+    width:240px;
+    background:var(--panel);
+    padding:20px;
+}
+
+.logo{
+font-size:28px;
+font-weight:bold;
+margin-bottom:30px;
+color:#38bdf8;
+}
+
+
+ .nav-item{
+    padding:17px;
+    background:var(--card);
+    border-radius:8px;
+    cursor:pointer;
+    transition:0.3s;
+    margin-bottom: 10px;
+}
+a{
+    color: white;
+    text-decoration: none;
+}
+.nav-item:hover{
+    background:#2563eb;
+    color:black;
+    transform:translateX(5px);
+}
+
+
+.nav-item:hover{
+    transform:scale(1.03);
+}
+
+/* MAIN */
+.main{
+    flex:1;
+    padding:20px;
+    overflow-y:auto;
+}
+
+/* TOP BAR */
+.topbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+button{
+    padding:8px 12px;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+    background:var(--accent);
+    color:white;
+}
+
+/* CARDS */
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:15px;
+    margin-bottom:20px;
+}
+
+.card{
+    background:var(--card);
+    padding:15px;
+    border-radius:10px;
+}
+
+.card h3{
+    color:var(--accent);
+}
+
+/* CHAT BOX */
+.chat-box{
+    background:var(--panel);
+    padding:15px;
+    border-radius:10px;
+    height:250px;
+    display:flex;
+    flex-direction:column;
+}
+
+.messages{
+    flex:1;
+    overflow-y:auto;
+    margin-bottom:10px;
+}
+
+.msg{
+    margin:5px 0;
+    padding:8px;
+    border-radius:6px;
+    background:var(--card);
+}
+
+input{
+    padding:10px;
+    border:none;
+    border-radius:6px;
+    width:80%;
+}
+
+.send{
+    width:18%;
+}
+
+/* CHART */
+.chart-container{
+    margin-top:20px;
+    background:var(--panel);
+    padding:15px;
+    border-radius:10px;
+}
+</style>
+</head>
+<body>
+
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <div class="logo">
+📊 Data Analytics
+</div>
+    <a href="./dasboard.html"><div class="nav-item">Dashboard</div></a>
+     <a href="./Analytics.html"><div class="nav-item">Analytics</div></a>
+      <a href="./Reports.html"><div class="nav-item">Reports</div></a>
+       <a href="./Users.html"><div class="nav-item">Users</div></a>
+        <a href="./Revenue.html"><div class="nav-item">Revenue</div></a>
+         <a href="./AI Insights.html"><div class="nav-item">AI Insights</div></a>
+          <a href="./Settings.html"><div class="nav-item">Settings</div></a>
+    
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+    <div class="topbar">
+        <h2>AI Insights Panel</h2>
+        <button onclick="toggleTheme()">Toggle Theme</button>
+    </div>
+
+    <!-- CARDS -->
+    <div class="cards">
+        <div class="card">
+            <h3>Revenue</h3>
+            <p>+24% growth this month</p>
+        </div>
+        <div class="card">
+            <h3>Users</h3>
+            <p>12,430 active users</p>
+        </div>
+        <div class="card">
+            <h3>AI Accuracy</h3>
+            <p>94.6% prediction rate</p>
+        </div>
+        <div class="card">
+            <h3>System Health</h3>
+            <p>All systems stable</p>
+        </div>
+    </div>
+
+    <!-- CHAT -->
+    <div class="chat-box">
+        <div class="messages" id="messages"></div>
+
+        <div style="display:flex;gap:10px;">
+            <input id="input" placeholder="Ask AI..." />
+            <button class="send" onclick="sendMsg()">Send</button>
+        </div>
+    </div>
+
+    <!-- CHART -->
+    <div class="chart-container">
+        <h3>AI Performance Chart</h3>
+        <canvas id="chart"></canvas>
+    </div>
+
+</div>
+
+<script>
+
+// THEME TOGGLE
+function toggleTheme(){
+    document.body.classList.toggle("light");
+}
+
+// CHAT SYSTEM (SIMULATED AI)
+function sendMsg(){
+    let input = document.getElementById("input");
+    let msgBox = document.getElementById("messages");
+
+    if(input.value.trim() === "") return;
+
+    let userMsg = document.createElement("div");
+    userMsg.className = "msg";
+    userMsg.innerText = "You: " + input.value;
+    msgBox.appendChild(userMsg);
+
+    setTimeout(()=>{
+        let aiMsg = document.createElement("div");
+        aiMsg.className = "msg";
+        aiMsg.innerText = "AI: " + generateAIResponse(input.value);
+        msgBox.appendChild(aiMsg);
+        msgBox.scrollTop = msgBox.scrollHeight;
+    }, 600);
+
+    input.value = "";
+}
+
+// SIMPLE AI RESPONSE ENGINE
+function generateAIResponse(text){
+    let t = text.toLowerCase();
+
+    if(t.includes("revenue")) return "Revenue is increasing due to higher user engagement.";
+    if(t.includes("user")) return "User activity peak is between 6PM - 10PM.";
+    if(t.includes("risk")) return "No major risk detected in current dataset.";
+    if(t.includes("hello")) return "Hello! I am your AI assistant.";
+    
+    return "I am analyzing your query... insights will improve with more data.";
+}
+
+// LIVE INSIGHT FEED
+setInterval(()=>{
+    let msgBox = document.getElementById("messages");
+
+    let auto = document.createElement("div");
+    auto.className = "msg";
+    auto.innerText = "AI Insight: System learning pattern updated.";
+    
+    msgBox.appendChild(auto);
+    msgBox.scrollTop = msgBox.scrollHeight;
+}, 8000);
+
+// CHART
+const ctx = document.getElementById("chart");
+
+new Chart(ctx, {
+    type: 'line',
+    data: {
+        labels: ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],
+        datasets: [{
+            label: "AI Accuracy %",
+            data: [80, 82, 85, 87, 90, 92, 94],
+            borderColor: "#38bdf8",
+            tension: 0.4
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: {
+                labels: { color: "#aaa" }
+            }
+        },
+        scales: {
+            x: { ticks: { color: "#aaa" } },
+            y: { ticks: { color: "#aaa" } }
+        }
+    }
+});
+
+</script>
+
+</body>
+</html>

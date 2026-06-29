@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Analytics - Data Analytics</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+    *{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI,sans-serif;
+}
+
+body{
+background:#0f172a;
+color:white;
+display:flex;
+}
+
+.sidebar{
+width:260px;
+height:100vh;
+background:#111827;
+padding:20px;
+position:fixed;
+left:0;
+top:0;
+}
+
+.logo{
+font-size:28px;
+font-weight:bold;
+margin-bottom:30px;
+color:#38bdf8;
+}
+
+.sidebar ul{
+list-style:none;
+}
+
+.sidebar ul li{
+/* padding:15px; */
+margin-bottom:10px;
+background:#1f2937;
+border-radius:10px;
+cursor:pointer;
+transition:.3s;
+}
+.sidebar ul li a{
+    text-decoration:none;
+    color:white;
+    display:block;
+    padding:14px 16px;
+    border-radius:12px;
+    transition:.3s;
+    background:transparent;
+}
+
+.sidebar ul li:hover{
+background:#38bdf8;
+}
+
+.main{
+margin-left:260px;
+padding:25px;
+width:100%;
+}
+
+/*  HEADER */
+
+header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:30px;
+}
+.top-actions{
+    display:flex;
+    gap:10px;
+}
+
+.top-actions button{
+    padding:12px 18px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    background:var(--primary);
+    font-weight:600;
+}
+.top-actions button{
+background:#38bdf8;
+padding:10px 20px;
+border-radius:30px;
+}
+
+
+
+.analytics-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+margin-bottom:25px;
+}
+
+.kpi-card{
+background:#1e293b;
+padding:25px;
+border-radius:18px;
+}
+
+.kpi-card h3{
+color:#94a3b8;
+margin-bottom:10px;
+}
+
+.kpi-card h2{
+font-size:32px;
+}
+
+.analytics-chart{
+background:#1e293b;
+padding:20px;
+border-radius:18px;
+margin-bottom:25px;
+}
+
+.analytics-chart canvas{
+height:350px !important;
+}
+
+.source-table{
+background:#1e293b;
+padding:20px;
+border-radius:18px;
+overflow-x:auto;
+}
+
+.source-table table{
+width:100%;
+border-collapse:collapse;
+}
+
+.source-table th{
+padding:14px;
+background:#38bdf8;
+color:black;
+}
+
+.source-table td{
+padding:14px;
+border-bottom:1px solid #334155;
+}
+
+</style>
+</head>
+
+<body>
+<!-- SIDEBAR -->
+<div class="sidebar">
+<div class="logo">
+📊 Data Analytics
+</div>
+<ul>
+<li><a href="./dasboard.html">Dashboard</a></li>
+<li><a href="./Analytics.html">Analytics</a></li>
+<li><a href="./Reports.html">Reports</a></li>
+<li><a href="./Users.html">Users</a></li>
+<li><a href="./Revenue.html">Revenue</a></li>
+<li><a href="./AI Insights.html">AI Insights</a></li>
+<li><a href="./Settings.html">Settings</a></li>
+</ul>
+
+</div>
+<!-- MAIN -->
+<div class="main">
+<header>
+<h1>Analytics Overview</h1>
+<div class="top-actions">
+<button onclick="exportAnalytics()">
+Export Report
+</button>
+
+</div>
+
+</header>
+
+<!-- KPI CARDS -->
+
+<div class="analytics-grid">
+
+<div class="kpi-card">
+<h3>Visitors</h3>
+<h2>154,890</h2>
+</div>
+
+<div class="kpi-card">
+<h3>Page Views</h3>
+<h2>845,320</h2>
+</div>
+
+<div class="kpi-card">
+<h3>Bounce Rate</h3>
+<h2>32%</h2>
+</div>
+
+<div class="kpi-card">
+<h3>Conversions</h3>
+<h2>8.4%</h2>
+</div>
+
+</div>
+
+<!-- TRAFFIC CHART -->
+
+<div class="analytics-chart">
+
+<h2>Website Traffic</h2>
+
+<br>
+
+<canvas id="trafficChart"></canvas>
+
+</div>
+
+<!-- DEVICE CHART -->
+
+<div class="analytics-chart">
+
+<h2>Device Usage</h2>
+
+<br>
+
+<canvas id="deviceChart"></canvas>
+
+</div>
+
+<!-- SOURCE TABLE -->
+
+<div class="source-table">
+
+<h2>Traffic Sources</h2>
+
+<br>
+
+<table>
+
+<tr>
+<th>Source</th>
+<th>Visitors</th>
+<th>Conversion</th>
+</tr>
+
+<tr>
+<td>Google Search</td>
+<td>48,200</td>
+<td>7.2%</td>
+</tr>
+
+<tr>
+<td>Facebook</td>
+<td>25,300</td>
+<td>5.8%</td>
+</tr>
+
+<tr>
+<td>Instagram</td>
+<td>31,400</td>
+<td>6.5%</td>
+</tr>
+
+<tr>
+<td>YouTube</td>
+<td>19,700</td>
+<td>4.3%</td>
+</tr>
+
+<tr>
+<td>Direct Traffic</td>
+<td>30,290</td>
+<td>8.1%</td>
+</tr>
+
+</table>
+
+</div>
+
+</div>
+
+<script>
+
+/* TRAFFIC CHART */
+
+new Chart(
+document.getElementById("trafficChart"),
+{
+type:"line",
+
+data:{
+labels:[
+"Jan","Feb","Mar",
+"Apr","May","Jun",
+"Jul","Aug","Sep",
+"Oct","Nov","Dec"
+],
+
+datasets:[{
+label:"Visitors",
+
+data:[
+12000,
+15000,
+18000,
+22000,
+26000,
+31000,
+35000,
+40000,
+47000,
+55000,
+62000,
+70000
+],
+
+borderWidth:3,
+fill:true,
+tension:.4
+}]
+}
+}
+);
+
+/* DEVICE CHART */
+
+new Chart(
+document.getElementById("deviceChart"),
+{
+type:"doughnut",
+
+data:{
+
+labels:[
+"Mobile",
+"Desktop",
+"Tablet"
+],
+
+datasets:[{
+
+data:[
+65,
+28,
+7
+]
+
+}]
+}
+}
+);
+
+/* EXPORT BUTTON */
+
+function exportAnalytics(){
+
+alert(
+"Analytics Report Exported Successfully"
+);
+
+}
+
+</script>
+
+</body>
+</html>

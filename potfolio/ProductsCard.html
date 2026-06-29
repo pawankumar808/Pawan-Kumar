@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product Details</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins,sans-serif;
+}
+
+body{
+background:#060816;
+color:white;
+}
+
+.container{
+max-width:500px;
+margin:auto;
+padding:20px;
+}
+
+.back{
+width:45px;
+height:45px;
+border:none;
+border-radius:50%;
+background:#111827;
+color:white;
+cursor:pointer;
+margin-bottom:20px;
+}
+
+.product-image{
+width:100%;
+height:350px;
+object-fit:cover;
+border-radius:25px;
+margin-bottom:20px;
+}
+
+.title{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:10px;
+}
+
+.title h1{
+font-size:28px;
+}
+
+.price{
+font-size:24px;
+font-weight:700;
+color:#c77dff;
+}
+
+.rating{
+margin:15px 0;
+color:gold;
+font-size:18px;
+}
+
+.description{
+color:#bdbdbd;
+line-height:1.7;
+margin-bottom:20px;
+}
+
+/* SIZE */
+
+.sizes{
+display:flex;
+gap:10px;
+margin-bottom:20px;
+}
+
+.size{
+width:50px;
+height:50px;
+display:flex;
+align-items:center;
+justify-content:center;
+background:#111827;
+border-radius:12px;
+cursor:pointer;
+transition:.3s;
+}
+
+.size:hover,
+.size.active{
+background:#9333ea;
+}
+
+/* COLORS */
+
+.colors{
+display:flex;
+gap:12px;
+margin-bottom:25px;
+}
+
+.color{
+width:35px;
+height:35px;
+border-radius:50%;
+cursor:pointer;
+border:3px solid transparent;
+}
+
+.color.active{
+border-color:white;
+}
+
+.black{
+background:rgb(22, 22, 22);
+}
+
+.red{
+background:red;
+}
+
+.blue{
+background:deepskyblue;
+}
+
+.purple{
+background:#9333ea;
+}
+
+/* BUTTON */
+
+.buy-btn{
+width:100%;
+padding:16px;
+border:none;
+border-radius:18px;
+background:linear-gradient(
+135deg,
+#9333ea,
+#d946ef
+);
+color:white;
+font-size:18px;
+font-weight:600;
+cursor:pointer;
+}
+
+.buy-btn:hover{
+opacity:.9;
+}
+.back{
+    background-color: white;
+}
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<button class="back">
+    <a href="./MobileApp.html" class="active">
+        <i class="fas fa-arrow-left"></i>
+    </a>
+</button>
+
+<img
+class="product-image"
+src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800"
+alt="Product">
+
+<div class="title">
+<h1>Nike Air Max</h1>
+<div class="price">$129.99</div>
+</div>
+
+<div class="rating">
+★★★★★ (4.9)
+</div>
+
+<p class="description">
+Premium Nike Air Max sneakers designed for
+comfort, speed and everyday performance.
+Lightweight cushioning and modern design
+for sports and casual wear.
+</p>
+
+<h3 style="margin-bottom:12px;">
+Select Size
+</h3>
+
+<div class="sizes">
+
+<div class="size active">7</div>
+<div class="size">8</div>
+<div class="size">9</div>
+<div class="size">10</div>
+
+</div>
+
+<h3 style="margin-bottom:12px;">
+Select Color
+</h3>
+
+<div class="colors">
+
+<div class="color black active"></div>
+<div class="color red"></div>
+<div class="color blue"></div>
+<div class="color purple"></div>
+
+</div>
+
+<button class="buy-btn">
+🛒 Add To Cart
+</button>
+
+</div>
+
+<script>
+
+// SIZE SELECT
+
+document.querySelectorAll('.size')
+.forEach(size=>{
+
+size.addEventListener('click',()=>{
+
+document
+.querySelectorAll('.size')
+.forEach(s=>s.classList.remove('active'));
+
+size.classList.add('active');
+
+});
+
+});
+
+// COLOR SELECT
+
+document.querySelectorAll('.color')
+.forEach(color=>{
+
+color.addEventListener('click',()=>{
+
+document
+.querySelectorAll('.color')
+.forEach(c=>c.classList.remove('active'));
+
+color.classList.add('active');
+
+});
+
+});
+
+// ADD TO CART
+
+document
+.querySelector('.buy-btn')
+.addEventListener('click',()=>{
+
+alert(
+'✅ Product Added To Cart'
+);
+
+});
+
+</script>
+
+</body>
+</html>

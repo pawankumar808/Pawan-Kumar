@@ -1,0 +1,248 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head> 
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Developer Portfolio</title>
+
+<link rel="stylesheet" href="potfolio.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+<div class="bg-animation"></div>
+
+<nav>
+    <div class="logo">Portfolio</div>
+
+    <div class="menu-btn" onclick="toggleMenu()">
+        ☰
+    </div>
+
+    <ul id="navLinks">
+        <li><a href="./potfolio.html">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="./Services.html">Services</a></li>
+        <li><a href="./ProjectsFile.html">Projects</a></li>
+        <li><a href="./ContactUS.html">Contact</a></li>
+    </ul> 
+   
+</nav>
+
+<section id="home" class="hero">
+
+    <div class="hero-text">
+        <h1>Hello, I'm</h1>
+        <h2>Pawan Kumar</h2>
+
+        <h3>
+            <span id="typing"></span>
+        </h3>
+
+        <p>
+            I build modern websites and web applications.
+        </p>
+
+        <div class="buttons">
+            <a href="#" class="btn">Download CV</a>
+            <a href="#contact" class="btn-outline">Hire Me</a>
+        </div>
+
+        <div class="socials">
+            <a href="#"><i class="fab fa-github"></i></a>
+            <a href="#"><i class="fab fa-linkedin"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+
+    </div>
+    <div class="hero-image">
+    <img src="./pawanphoto2.jpeg" alt="Profile Photo">
+    <div class="name-scroll">
+    <span>Pawan Kumar - Web Developer</span>
+</div>
+</div>
+</section>
+
+<section id="about">
+    <h2>About Me</h2><br><br>
+    <p>
+        <b> Hi, I'm Pawan Kumar,</b> a passionate Web Developer and Computer Instructor. I specialize in creating modern, responsive, and user-friendly websites <b> Using HTML, CSS, Bootstrap, WordPress, and Django...</b>       
+    </p><br>
+    <p>I enjoy building professional websites that combine clean design with excellent user experience. Along with web development, I also help students learn computer fundamentals,<b> MS Office, web technologies, and digital skills </b> through my computer institute..
+    </p>
+
+<!-- card -->
+ <div class="cardss">
+ <div class="card-one">
+    <div class="badge">PREMIUM</div>
+    <div class="icon">👑</div>
+    <h2>AI DEVELOPMENT</h2>
+    <p>Custom Web Solutions Tailored for Performance and Scalability.</p>
+    <div class="oo"><a href="./Ai Projector.html" class="card-btn" target="_blank">View Work →</a></div>
+  </div>
+
+    <div class="card-one">
+    <div class="badge">PREMIUM</div>
+    <div class="icon">👑</div>
+    <h2>DATA ANALYTICS</h2>
+    <p>Creating full Visually Stunning and User-Friendly Websites.</p>
+    <div class="oo"><a href="./dasboard.html" class="card-btn" target="_blank">View Work →</a></div>
+    </div>
+
+    <div class="card-one">
+    <div class="badge">FREE ++1</div>
+    <div class="icon">👑</div>
+    <h2>JAVASCRIPT</h2>
+    <p>Creating Visually Stunning and User-Friendly Websites.</p>
+    <div class="oo"><a href="./Javascript.html" class="card-btn" target="_blank">View Work →</a></div>
+    </div>
+
+    <div class="card-one">
+    <div class="badge">PREMIUM</div>
+    <div class="icon">👑</div>
+    <h2>CYBER SECURITY</h2>
+    <p>Building modern websites with premium user experience.</p>
+    <div class="oo"><a href="CyberSecurity.html" class="card-btn" target="_blank">View Work →</a></div>
+    </div>
+ </div>
+
+
+</section>
+
+<section id="skills">
+    <h2>My Skills</h2>
+
+    <div class="skills-container">
+
+        <div class="skill-card">
+            <i class="fab fa-html5"></i>
+            <h3>HTML5</h3>
+        </div>
+
+        <div class="skill-card">
+            <i class="fab fa-css3-alt"></i>
+            <h3>CSS3</h3>
+        </div>
+
+        <div class="skill-card">
+            <i class="fab fa-js"></i>
+            <h3>JavaScript</h3>
+        </div>
+
+        <div class="skill-card">
+            <i class="fab fa-react"></i>
+            <h3>React</h3>
+        </div>
+
+        <div class="skill-card">
+            <i class="fab fa-bootstrap"></i>
+            <h3>Bootstrap</h3>
+        </div>
+
+        <div class="skill-card">
+            <i class="fab fa-git-alt"></i>
+            <h3>Git</h3>
+        </div>
+
+    </div>
+</section>
+
+<section id="projects"> 
+    <h2>Projects</h2>
+
+    <div class="project-grid">
+
+        <div class="card">
+            <h3>E-Commerce Website</h3>
+            <p>Responsive shopping website.</p><br>
+            <a href="./E-Commerce.html" class="card-btn" target="_blank">Explore Now →</a>
+        </div>
+
+        <div class="card">
+            <h3>Portfolio Website</h3>
+            <p>Modern portfolio design.</p><br>
+            <a href="./potfolio.html" class="card-btn">Explore Now →</a>
+        </div>
+
+        <div class="card">
+            <h3>Calculater App (Aplication)</h3>
+            <p>Calculater Old + mordern app Design  </p><br>
+            <a href="./new-calculator.html" class="card-btn" target="_blank">Explore Now →</a>
+        </div>
+
+    </div>
+</section>
+
+<section id="contact">
+    <h2>Contact Me</h2>
+
+    <form>
+        <input type="text" placeholder="Name">
+        <input type="email" placeholder="Email">
+        <textarea placeholder="Message"></textarea>
+        <button>Send</button>
+    </form>
+</section>
+
+<footer>
+    © 2026 Pawan Kumar | All Rights Reserved.
+</footer>
+
+
+<script>
+    // menubtn
+    function toggleMenu(){
+    document.getElementById("navLinks").classList.toggle("active");
+}
+
+
+    const text = [
+"Frontend Developer",
+"Web Designer",
+"JavaScript Developer",
+"Freelancer"
+];
+
+let count = 0;
+let index = 0;
+let currentText = "";
+let letter = "";
+
+(function type(){
+
+if(count === text.length){
+count = 0;
+}
+
+currentText = text[count];
+letter = currentText.slice(0, ++index);
+
+document.getElementById("typing").textContent = letter;
+
+if(letter.length === currentText.length){
+
+setTimeout(() => {
+
+count++;
+index = 0;
+type();
+
+},1500);
+
+}else{
+
+setTimeout(type,100);
+
+}
+
+})();
+
+
+
+</script>
+
+</body>
+</html>

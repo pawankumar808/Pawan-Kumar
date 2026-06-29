@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shopping Cart</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins,sans-serif;
+}
+
+body{
+background:#060816;
+color:white;
+}
+
+.container{
+max-width:500px;
+margin:auto;
+padding:20px;
+}
+
+.header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:25px;
+}
+
+.header h1{
+font-size:28px;
+}
+
+.cart-item{
+background:#111827;
+padding:15px;
+border-radius:20px;
+display:flex;
+gap:15px;
+align-items:center;
+margin-bottom:15px;
+}
+
+.cart-item img{
+width:90px;
+height:90px;
+object-fit:cover;
+border-radius:15px;
+}
+
+.info{
+flex:1;
+}
+
+.info h3{
+margin-bottom:8px;
+}
+
+.price{
+color:#c77dff;
+font-weight:600;
+margin-bottom:10px;
+}
+
+.quantity{
+display:flex;
+align-items:center;
+gap:10px;
+}
+
+.qty-btn{
+width:35px;
+height:35px;
+border:none;
+border-radius:10px;
+background:#9333ea;
+color:white;
+cursor:pointer;
+font-size:18px;
+}
+
+.remove{
+background:#ef4444;
+color:white;
+border:none;
+padding:8px 12px;
+border-radius:10px;
+cursor:pointer;
+}
+
+/* SUMMARY */
+
+.summary{
+margin-top:25px;
+background:#111827;
+padding:20px;
+border-radius:20px;
+}
+
+.summary-row{
+display:flex;
+justify-content:space-between;
+margin-bottom:12px;
+}
+
+.total{
+font-size:22px;
+font-weight:bold;
+color:#c77dff;
+}
+
+.checkout-btn{
+width:100%;
+padding:16px;
+margin-top:15px;
+border:none;
+border-radius:15px;
+background:linear-gradient(
+135deg,
+#9333ea,
+#d946ef
+);
+color:white;
+font-size:18px;
+font-weight:600;
+cursor:pointer;
+}
+
+.checkout-btn:hover{
+opacity:.9;
+}
+
+</style>
+</head>
+<body>
+    
+<div class="container">
+
+<div class="header">
+<h1>🛒 My Cart</h1>
+<span id="itemCount">2 Items</span>
+</div>
+
+<!-- PRODUCT 1 -->
+
+<div class="cart-item">
+
+<img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400">
+
+<div class="info">
+
+<h3>Nike Air Max</h3>
+
+<div class="price">$129.99</div>
+
+<div class="quantity">
+
+<button class="qty-btn minus">-</button>
+
+<span class="qty">1</span>
+
+<button class="qty-btn plus">+</button>
+
+</div>
+
+</div>
+
+<button class="remove">
+<i class="fas fa-trash"></i>
+</button>
+
+</div>
+
+<!-- PRODUCT 2 -->
+
+<div class="cart-item">
+
+<img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400">
+
+<div class="info">
+
+<h3>Wireless Headphone</h3>
+
+<div class="price">$59.99</div>
+
+<div class="quantity">
+
+<button class="qty-btn minus">-</button>
+
+<span class="qty">1</span>
+
+<button class="qty-btn plus">+</button>
+
+</div>
+
+</div>
+
+<button class="remove">
+<i class="fas fa-trash"></i>
+</button>
+
+</div>
+
+<!-- SUMMARY -->
+
+<div class="summary">
+
+<div class="summary-row">
+<span>Subtotal</span>
+<span>$189.98</span>
+</div>
+
+<div class="summary-row">
+<span>Delivery</span>
+<span>$10.00</span>
+</div>
+
+<div class="summary-row total">
+<span>Total</span>
+<span>$199.98</span>
+</div>
+
+<button class="checkout-btn">
+Proceed To Checkout
+</button>
+
+</div>
+
+</div>
+<!-- <button class="back">
+    <a href="./MobileApp.html" class="active">
+        <i class="fas fa-arrow-left"></i>
+    </a>
+</button> -->
+
+<script>
+
+// QUANTITY BUTTONS
+
+document.querySelectorAll('.plus').forEach(btn=>{
+
+btn.addEventListener('click',()=>{
+
+let qty =
+btn.parentElement.querySelector('.qty');
+
+qty.innerText =
+parseInt(qty.innerText)+1;
+
+});
+
+});
+
+document.querySelectorAll('.minus').forEach(btn=>{
+
+btn.addEventListener('click',()=>{
+
+let qty =
+btn.parentElement.querySelector('.qty');
+
+let current =
+parseInt(qty.innerText);
+
+if(current>1){
+qty.innerText=current-1;
+}
+
+});
+
+});
+
+// REMOVE PRODUCT
+
+document.querySelectorAll('.remove').forEach(btn=>{
+
+btn.addEventListener('click',()=>{
+
+btn.parentElement.remove();
+
+});
+
+});
+
+// CHECKOUT
+
+document.querySelector('.checkout-btn')
+.addEventListener('click',()=>{
+
+alert(
+'🎉 Order Placed Successfully!'
+);
+
+});
+
+</script>
+
+</body>
+</html>

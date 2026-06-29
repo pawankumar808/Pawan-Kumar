@@ -1,0 +1,1434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TradePro Dashboard</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+<style>
+
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#08111f;
+color:#fff;
+display:flex;
+overflow-x:hidden;
+}
+
+/* ==========================
+SIDEBAR
+========================== */
+
+.sidebar{
+width:260px;
+height:100vh;
+background:#0d1728;
+position:fixed;
+left:0;
+top:0;
+padding:30px 20px;
+border-right:1px solid rgba(255,255,255,.05);
+}
+
+.logo{
+font-size:28px;
+font-weight:800;
+color:#00ff99;
+margin-bottom:50px;
+display:flex;
+align-items:center;
+gap:10px;
+}
+
+.sidebar ul{
+list-style:none;
+}
+
+.sidebar ul li{
+padding:16px;
+margin-bottom:12px;
+border-radius:12px;
+cursor:pointer;
+display:flex;
+align-items:center;
+gap:12px;
+transition:.3s;
+}
+
+.sidebar ul li:hover,
+.sidebar ul li.active{
+background:#00ff99;
+color:#000;
+font-weight:600;
+}
+
+/* ==========================
+MAIN CONTENT
+========================== */
+
+.main-content{
+margin-left:260px;
+width:calc(100% - 260px);
+padding:30px;
+}
+
+/* ==========================
+TOPBAR
+========================== */
+
+.topbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:40px;
+}
+
+.search-box input{
+width:320px;
+padding:14px 18px;
+border:none;
+outline:none;
+border-radius:12px;
+background:#111c30;
+color:white;
+}
+
+.top-icons{
+display:flex;
+align-items:center;
+gap:20px;
+}
+
+.top-icons i{
+font-size:20px;
+cursor:pointer;
+}
+
+.profile img{
+width:45px;
+height:45px;
+border-radius:50%;
+border:2px solid #00ff99;
+}
+
+/* ==========================
+HERO SECTION
+========================== */
+
+.hero{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:40px;
+margin-bottom:50px;
+}
+
+.hero-left{
+flex:1;
+}
+
+.hero-left h1{
+font-size:60px;
+line-height:1.2;
+margin-bottom:20px;
+}
+
+.hero-left p{
+font-size:18px;
+color:#bdbdbd;
+margin-bottom:30px;
+}
+
+.start-btn{
+padding:15px 35px;
+border:none;
+border-radius:50px;
+background:#00ff99;
+font-weight:700;
+cursor:pointer;
+}
+
+.hero-right{
+flex:1;
+display:flex;
+justify-content:center;
+}
+
+.balance-card{
+width:400px;
+padding:40px;
+background:rgba(255,255,255,.05);
+backdrop-filter:blur(20px);
+border-radius:25px;
+border:1px solid rgba(255,255,255,.08);
+box-shadow:0 15px 40px rgba(0,255,153,.2);
+}
+
+.balance-card h4{
+color:#aaa;
+}
+
+.balance-card h1{
+font-size:55px;
+margin:15px 0;
+}
+
+.profit{
+color:#00ff99;
+font-weight:700;
+}
+
+/* ==========================
+STATS
+========================== */
+
+.stats-grid{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:25px;
+margin-bottom:50px;
+}
+
+.stat-card{
+background:#111c30;
+padding:30px;
+border-radius:20px;
+text-align:center;
+transition:.4s;
+}
+
+.stat-card:hover{
+transform:translateY(-10px);
+box-shadow:0 15px 35px rgba(0,255,153,.2);
+}
+
+.stat-card h3{
+font-size:34px;
+color:#00ff99;
+margin-bottom:10px;
+}
+
+/* ==========================
+MARKET
+========================== */
+
+.market-section{
+margin-bottom:50px;
+}
+
+.market-section h2{
+margin-bottom:25px;
+}
+
+.market-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:25px;
+}
+
+.coin-card{
+background:#111c30;
+padding:30px;
+border-radius:20px;
+transition:.4s;
+}
+
+.coin-card:hover{
+transform:scale(1.05);
+}
+
+.coin-card h2{
+margin:15px 0;
+}
+
+.green{
+color:#00ff99;
+}
+
+.orange{
+color:orange;
+}
+
+/* ==========================
+CHART
+========================== */
+
+.chart-card{
+background:#111c30;
+padding:30px;
+border-radius:25px;
+margin-bottom:50px;
+}
+
+#tradingview_chart{
+height:400px;
+background:#08111f;
+border-radius:20px;
+display:flex;
+align-items:center;
+justify-content:center;
+margin-top:20px;
+font-size:24px;
+color:#888;
+}
+
+/* ==========================
+TABLE
+========================== */
+
+.orders{
+margin-bottom:50px;
+}
+
+.orders h2{
+margin-bottom:20px;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+background:#111c30;
+border-radius:20px;
+overflow:hidden;
+}
+
+th,td{
+padding:18px;
+text-align:left;
+}
+
+th{
+background:#182844;
+}
+
+tr{
+border-bottom:1px solid rgba(255,255,255,.05);
+}
+
+/* ==========================
+RECENT TRADES
+========================== */
+
+.recent-trades{
+margin-bottom:50px;
+}
+
+.trade-box{
+background:#111c30;
+padding:25px;
+border-radius:20px;
+}
+
+.trade{
+display:flex;
+justify-content:space-between;
+padding:15px 0;
+border-bottom:1px solid rgba(255,255,255,.05);
+}
+
+/* ==========================
+AI SECTION
+========================== */
+
+.ai-card{
+background:linear-gradient(
+135deg,
+#00ff99,
+#00c97a
+);
+
+color:#000;
+padding:35px;
+border-radius:25px;
+margin-bottom:50px;
+}
+
+.ai-card h2{
+margin-bottom:15px;
+}
+
+.ai-btn{
+margin-top:20px;
+padding:12px 30px;
+border:none;
+border-radius:50px;
+cursor:pointer;
+font-weight:700;
+}
+
+/* ==========================
+NOTIFICATIONS
+========================== */
+
+.notifications{
+margin-bottom:50px;
+}
+
+.notify{
+background:#111c30;
+padding:18px;
+margin-bottom:15px;
+border-radius:12px;
+}
+
+/* ==========================
+FOOTER
+========================== */
+
+footer{
+text-align:center;
+padding:30px;
+color:#aaa;
+}
+
+/* ==========================
+SCROLLBAR
+========================== */
+
+::-webkit-scrollbar{
+width:8px;
+}
+
+::-webkit-scrollbar-thumb{
+background:#00ff99;
+border-radius:10px;
+}
+
+/* ==========================
+RESPONSIVE
+========================== */
+
+@media(max-width:1200px){
+
+.stats-grid{
+grid-template-columns:repeat(2,1fr);
+}
+
+.market-grid{
+grid-template-columns:1fr;
+}
+
+.hero{
+flex-direction:column;
+}
+
+}
+
+@media(max-width:900px){
+
+.sidebar{
+width:80px;
+}
+
+.sidebar span{
+display:none;
+}
+
+.main-content{
+margin-left:80px;
+width:calc(100% - 80px);
+}
+
+.hero-left h1{
+font-size:42px;
+}
+
+.search-box input{
+width:220px;
+}
+
+}
+
+@media(max-width:600px){
+
+.main-content{
+padding:15px;
+}
+
+.stats-grid{
+grid-template-columns:1fr;
+}
+
+.hero-left h1{
+font-size:32px;
+}
+
+.balance-card{
+width:100%;
+}
+
+.search-box{
+display:none;
+}
+
+.topbar{
+justify-content:flex-end;
+}
+
+}
+
+
+.custom-notification{
+position:fixed;
+top:20px;
+right:20px;
+background:#00ff99;
+color:#000;
+padding:15px 25px;
+border-radius:12px;
+font-weight:600;
+z-index:9999;
+transform:translateX(400px);
+transition:.5s;
+}
+
+.custom-notification.show{
+transform:translateX(0);
+}
+
+.animate{
+animation:fadeUp .8s ease;
+}
+
+@keyframes fadeUp{
+from{
+opacity:0;
+transform:translateY(40px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+.top-btn{
+position:fixed;
+bottom:20px;
+right:20px;
+padding:15px;
+border:none;
+border-radius:50%;
+background:#00ff99;
+cursor:pointer;
+display:none;
+z-index:999;
+}
+
+.live-clock{
+position:fixed;
+top:20px;
+left:50%;
+transform:translateX(-50%);
+background:#111c30;
+padding:10px 20px;
+border-radius:10px;
+z-index:999;
+}
+
+.market-status{
+position:fixed;
+bottom:20px;
+left:20px;
+background:#111c30;
+padding:12px 20px;
+border-radius:10px;
+z-index:999;
+}
+
+button{
+position:relative;
+overflow:hidden;
+}
+
+.ripple{
+position:absolute;
+width:20px;
+height:20px;
+background:rgba(255,255,255,.5);
+border-radius:50%;
+transform:scale(0);
+animation:ripple .6s linear;
+}
+
+@keyframes ripple{
+to{
+transform:scale(15);
+opacity:0;
+}
+}
+</style>
+
+<body>
+
+<!-- =====================
+SIDEBAR
+===================== -->
+
+<div class="sidebar">
+
+<div class="logo">
+    <i class="fas fa-chart-line"></i>
+    <span>TradePro</span>
+</div>
+
+<ul>
+
+<li class="active">
+<i class="fas fa-home"></i>
+<span>Dashboard</span>
+</li>
+
+<li>
+<i class="fas fa-chart-bar"></i>
+<span>Analytics</span>
+</li>
+
+<li>
+<i class="fas fa-wallet"></i>
+<span>Portfolio</span>
+</li>
+
+<li>
+<i class="fas fa-exchange-alt"></i>
+<span>Markets</span>
+</li>
+
+<li>
+<i class="fas fa-bell"></i>
+<span>Alerts</span>
+</li>
+
+<li>
+<i class="fas fa-robot"></i>
+<span>AI Signals</span>
+</li>
+
+<li>
+<i class="fas fa-cog"></i>
+<span>Settings</span>
+</li>
+
+</ul>
+
+</div>
+
+<!-- =====================
+MAIN CONTENT
+===================== -->
+
+<div class="main-content">
+
+<!-- TOPBAR -->
+
+<div class="topbar">
+
+<div class="search-box">
+<input type="text" placeholder="Search Assets...">
+</div>
+
+<div class="top-icons">
+
+<i class="fas fa-bell"></i>
+<i class="fas fa-envelope"></i>
+
+<div class="profile">
+<img src="https://i.pravatar.cc/100" alt="">
+</div>
+
+</div>
+
+</div>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div class="hero-left">
+
+<h1>
+Advanced Trading Dashboard
+</h1>
+
+<p>
+Track your portfolio, monitor crypto prices and trade smarter using AI-powered insights.
+</p>
+
+<button class="start-btn">
+Start Trading
+</button>
+
+</div>
+
+<div class="hero-right">
+
+<div class="balance-card">
+
+<h4>Total Balance</h4>
+
+<h1 id="balance">
+$25,450
+</h1>
+
+<p class="profit">
++12.8% Today
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- STATS -->
+
+<section class="stats-grid">
+
+<div class="stat-card">
+<h3>$1.5M</h3>
+<p>Trading Volume</p>
+</div>
+
+<div class="stat-card">
+<h3>15,240</h3>
+<p>Active Users</p>
+</div>
+
+<div class="stat-card">
+<h3>98%</h3>
+<p>AI Accuracy</p>
+</div>
+
+<div class="stat-card">
+<h3>24/7</h3>
+<p>Monitoring</p>
+</div>
+
+</section>
+
+<!-- MARKET CARDS -->
+
+<section class="market-section">
+
+<h2>Live Market</h2>
+
+<div class="market-grid">
+
+<div class="coin-card">
+<h4>Bitcoin</h4>
+<h2 id="btc">$108,450</h2>
+<p class="green">+3.2%</p>
+</div>
+
+<div class="coin-card">
+<h4>Ethereum</h4>
+<h2 id="eth">$5,240</h2>
+<p class="green">+2.5%</p>
+</div>
+
+<div class="coin-card">
+<h4>Solana</h4>
+<h2 id="sol">$240</h2>
+<p class="green">+6.1%</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- CHART SECTION -->
+
+<section class="chart-section">
+
+<div class="chart-card">
+
+<h2>Market Overview</h2>
+
+<div id="tradingview_chart">
+
+Chart Area
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ORDERS TABLE -->
+
+<section class="orders">
+
+<h2>Recent Orders</h2>
+
+<table>
+
+<thead>
+
+<tr>
+<th>Asset</th>
+<th>Type</th>
+<th>Amount</th>
+<th>Status</th>
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr>
+<td>BTC</td>
+<td>Buy</td>
+<td>$5,000</td>
+<td class="green">Completed</td>
+</tr>
+
+<tr>
+<td>ETH</td>
+<td>Sell</td>
+<td>$2,300</td>
+<td class="green">Completed</td>
+</tr>
+
+<tr>
+<td>SOL</td>
+<td>Buy</td>
+<td>$900</td>
+<td class="orange">Pending</td>
+</tr>
+
+</tbody>
+
+</table>
+
+</section>
+
+<!-- RECENT TRADES -->
+
+<section class="recent-trades">
+
+<h2>Recent Trades</h2>
+
+<div class="trade-box">
+
+<div class="trade">
+<span>BTC Buy</span>
+<strong>$4500</strong>
+</div>
+
+<div class="trade">
+<span>ETH Sell</span>
+<strong>$2200</strong>
+</div>
+
+<div class="trade">
+<span>SOL Buy</span>
+<strong>$1200</strong>
+</div>
+
+<div class="trade">
+<span>XRP Buy</span>
+<strong>$800</strong>
+</div>
+
+</div>
+
+</section>
+
+<!-- AI ASSISTANT -->
+
+<section class="ai-section">
+
+<div class="ai-card">
+
+<h2>AI Trading Assistant</h2>
+
+<p>
+Current Market Trend:
+Bullish Momentum Detected 📈
+</p>
+
+<button class="ai-btn">
+Generate Signal
+</button>
+
+</div>
+
+</section>
+
+<!-- NOTIFICATIONS -->
+
+<section class="notifications">
+
+<h2>Notifications</h2>
+
+<div class="notify">
+🚀 BTC crossed $108,000
+</div>
+
+<div class="notify">
+📈 ETH gained 2.5%
+</div>
+
+<div class="notify">
+🤖 AI generated BUY signal
+</div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+<p>
+© 2026 TradePro Dashboard. All Rights Reserved.
+</p>
+
+</footer>
+
+</div>
+
+<script>
+    // ======================================
+// TRADEPRO DASHBOARD SCRIPT
+// ======================================
+
+// LIVE COIN PRICES
+
+const btc = document.getElementById("btc");
+const eth = document.getElementById("eth");
+const sol = document.getElementById("sol");
+
+function updateCryptoPrices() {
+
+const btcPrice =
+108000 + Math.floor(Math.random() * 3000);
+
+const ethPrice =
+5000 + Math.floor(Math.random() * 500);
+
+const solPrice =
+200 + Math.floor(Math.random() * 50);
+
+btc.innerHTML =
+"$" + btcPrice.toLocaleString();
+
+eth.innerHTML =
+"$" + ethPrice.toLocaleString();
+
+sol.innerHTML =
+"$" + solPrice.toLocaleString();
+
+}
+
+setInterval(updateCryptoPrices, 3000);
+
+// ======================================
+// PORTFOLIO BALANCE ANIMATION
+// ======================================
+
+const balance =
+document.getElementById("balance");
+
+let currentBalance = 25450;
+
+function updateBalance() {
+
+const random =
+Math.floor(Math.random() * 400) - 150;
+
+currentBalance += random;
+
+balance.innerHTML =
+"$" + currentBalance.toLocaleString();
+
+if(random > 0){
+
+balance.style.color="#00ff99";
+
+}else{
+
+balance.style.color="#ff4d4d";
+
+}
+
+}
+
+setInterval(updateBalance,2500);
+
+// ======================================
+// AI SIGNAL GENERATOR
+// ======================================
+
+const signals = [
+
+"📈 Strong Buy Signal",
+"📉 Strong Sell Signal",
+"🚀 Bullish Momentum",
+"⚠ Market Consolidation",
+"💎 Hold Position",
+"🔥 Breakout Detected"
+
+];
+
+const aiBtn =
+document.querySelector(".ai-btn");
+
+const aiCardText =
+document.querySelector(".ai-card p");
+
+if(aiBtn){
+
+aiBtn.addEventListener("click",()=>{
+
+const randomSignal =
+signals[
+Math.floor(
+Math.random()*signals.length
+)
+];
+
+aiCardText.innerHTML =
+randomSignal;
+
+showNotification(randomSignal);
+
+});
+
+}
+
+// ======================================
+// CUSTOM NOTIFICATION SYSTEM
+// ======================================
+
+function showNotification(message){
+
+const notify =
+document.createElement("div");
+
+notify.className =
+"custom-notification";
+
+notify.innerHTML = message;
+
+document.body.appendChild(notify);
+
+setTimeout(()=>{
+
+notify.classList.add("show");
+
+},100);
+
+setTimeout(()=>{
+
+notify.remove();
+
+},4000);
+
+}
+
+// ======================================
+// AUTO NOTIFICATIONS
+// ======================================
+
+const marketAlerts = [
+
+"🚀 BTC crossed resistance zone",
+
+"📈 ETH gained 4% today",
+
+"🔥 SOL volume increased",
+
+"💰 Profit target reached",
+
+"🤖 AI generated signal",
+
+"⚡ Market volatility detected"
+
+];
+
+setInterval(()=>{
+
+const msg =
+marketAlerts[
+Math.floor(
+Math.random()*marketAlerts.length
+)
+];
+
+showNotification(msg);
+
+},12000);
+
+// ======================================
+// STAT COUNTERS
+// ======================================
+
+const counters =
+document.querySelectorAll(".stat-card h3");
+
+counters.forEach(counter=>{
+
+const original =
+counter.innerText;
+
+const target =
+parseInt(
+original.replace(/\D/g,"")
+);
+
+let count = 0;
+
+function updateCounter(){
+
+if(count < target){
+
+count +=
+Math.ceil(target/60);
+
+counter.innerText =
+count.toLocaleString();
+
+requestAnimationFrame(
+updateCounter
+);
+
+}else{
+
+counter.innerText =
+original;
+
+}
+
+}
+
+updateCounter();
+
+});
+
+// ======================================
+// RECENT TRADING FEED
+// ======================================
+
+const tradeBox =
+document.querySelector(".trade-box");
+
+const traders = [
+
+"Akash",
+"Rahul",
+"Aman",
+"Rohit",
+"Priya",
+"Riya",
+"Vikas",
+"Anjali"
+
+];
+
+const assets = [
+
+"BTC",
+"ETH",
+"SOL",
+"XRP",
+"BNB"
+
+];
+
+function addTrade(){
+
+if(!tradeBox) return;
+
+const trade =
+document.createElement("div");
+
+trade.className = "trade";
+
+const trader =
+traders[
+Math.floor(
+Math.random()*traders.length
+)
+];
+
+const asset =
+assets[
+Math.floor(
+Math.random()*assets.length
+)
+];
+
+const amount =
+Math.floor(Math.random()*5000);
+
+trade.innerHTML =
+
+`
+<span>${trader} bought ${asset}</span>
+<strong>$${amount}</strong>
+`;
+
+tradeBox.prepend(trade);
+
+if(tradeBox.children.length > 8){
+
+tradeBox.removeChild(
+tradeBox.lastElementChild
+);
+
+}
+
+}
+
+setInterval(addTrade,5000);
+
+// ======================================
+// SCROLL ANIMATION
+// ======================================
+
+const observer =
+new IntersectionObserver((entries)=>{
+
+entries.forEach(entry=>{
+
+if(entry.isIntersecting){
+
+entry.target.classList.add(
+"animate"
+);
+
+}
+
+});
+
+},{
+threshold:0.2
+});
+
+document
+.querySelectorAll(
+".stat-card,.coin-card,.chart-card,.ai-card,.notify"
+)
+.forEach(el=>{
+
+observer.observe(el);
+
+});
+
+// ======================================
+// BUTTON RIPPLE EFFECT
+// ======================================
+
+const buttons =
+document.querySelectorAll(
+"button"
+);
+
+buttons.forEach(button=>{
+
+button.addEventListener(
+"click",
+function(e){
+
+const circle =
+document.createElement("span");
+
+circle.classList.add(
+"ripple"
+);
+
+const rect =
+this.getBoundingClientRect();
+
+circle.style.left =
+e.clientX - rect.left + "px";
+
+circle.style.top =
+e.clientY - rect.top + "px";
+
+this.appendChild(circle);
+
+setTimeout(()=>{
+
+circle.remove();
+
+},600);
+
+});
+
+});
+
+// ======================================
+// PAGE LOADER EFFECT
+// ======================================
+
+window.addEventListener(
+"load",
+()=>{
+
+document.body.style.opacity="0";
+
+setTimeout(()=>{
+
+document.body.style.transition=
+"1s";
+
+document.body.style.opacity="1";
+
+},100);
+
+});
+
+// ======================================
+// LIVE CLOCK
+// ======================================
+
+const clock =
+document.createElement("div");
+
+clock.className = "live-clock";
+
+document.body.appendChild(clock);
+
+function updateClock(){
+
+const now = new Date();
+
+clock.innerHTML =
+now.toLocaleTimeString();
+
+}
+
+setInterval(updateClock,1000);
+
+// ======================================
+// TOP SCROLL BUTTON
+// ======================================
+
+const topBtn =
+document.createElement("button");
+
+topBtn.innerHTML = "⬆";
+
+topBtn.className =
+"top-btn";
+
+document.body.appendChild(topBtn);
+
+window.addEventListener(
+"scroll",
+()=>{
+
+if(window.scrollY > 300){
+
+topBtn.style.display =
+"block";
+
+}else{
+
+topBtn.style.display =
+"none";
+
+}
+
+});
+
+topBtn.addEventListener(
+"click",
+()=>{
+
+window.scrollTo({
+
+top:0,
+behavior:"smooth"
+
+});
+
+});
+
+// ======================================
+// MARKET STATUS
+// ======================================
+
+const marketStatus =
+document.createElement("div");
+
+marketStatus.className =
+"market-status";
+
+marketStatus.innerHTML =
+"🟢 Market Open";
+
+document.body.appendChild(
+marketStatus
+);
+
+// ======================================
+// TITLE ANIMATION
+// ======================================
+
+const titles = [
+
+"📈 TradePro Dashboard",
+"🚀 Live Crypto Market",
+"💰 Portfolio Analytics",
+"🔥 AI Trading Signals"
+
+];
+
+let titleIndex = 0;
+
+setInterval(()=>{
+
+document.title =
+titles[titleIndex];
+
+titleIndex++;
+
+if(titleIndex >= titles.length){
+
+titleIndex = 0;
+
+}
+
+},3000);
+
+// ======================================
+// DEMO START BUTTON
+// ======================================
+
+const startBtn =
+document.querySelector(
+".start-btn"
+);
+
+if(startBtn){
+
+startBtn.addEventListener(
+"click",
+()=>{
+
+showNotification(
+"🚀 Trading Session Started"
+);
+
+});
+
+}
+</script>
+
+</body>
+</html>

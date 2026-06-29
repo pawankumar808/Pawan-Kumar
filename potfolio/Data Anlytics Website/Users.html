@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Users - Data Analytics</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+      *{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI,sans-serif;
+}
+
+body{
+background:#0f172a;
+color:white;
+display:flex;
+}
+
+.sidebar{
+width:260px;
+height:100vh;
+background:#111827;
+padding:20px;
+position:fixed;
+left:0;
+top:0;
+}
+
+.logo{
+font-size:28px;
+font-weight:bold;
+margin-bottom:30px;
+color:#38bdf8;
+}
+
+.sidebar ul{
+list-style:none;
+}
+
+.sidebar ul li{
+/* padding:15px; */
+margin-bottom:10px;
+background:#1f2937;
+border-radius:10px;
+cursor:pointer;
+transition:.3s;
+}
+.sidebar ul li a{
+    text-decoration:none;
+    color:white;
+    display:block;
+    padding:14px 16px;
+    border-radius:12px;
+    transition:.3s;
+    background:transparent;
+}
+
+.sidebar ul li:hover{
+background:#38bdf8;
+}
+
+.main{
+margin-left:260px;
+padding:25px;
+width:100%;
+}
+
+/*  HEADER */
+
+header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:30px;
+}
+
+
+
+
+.user-stats{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+margin-bottom:25px;
+}
+
+.user-card{
+background:#1e293b;
+padding:25px;
+border-radius:18px;
+}
+
+.user-card h3{
+color:#94a3b8;
+margin-bottom:10px;
+}
+
+.user-card h2{
+font-size:30px;
+}
+
+.user-panel{
+background:#1e293b;
+padding:25px;
+border-radius:18px;
+margin-bottom:25px;
+}
+
+.user-actions{
+display:flex;
+gap:10px;
+flex-wrap:wrap;
+margin-bottom:20px;
+}
+
+.user-actions input{
+padding:12px;
+border:none;
+border-radius:10px;
+width:300px;
+}
+
+.btn{
+background:#38bdf8;
+border:none;
+padding:12px 18px;
+border-radius:10px;
+cursor:pointer;
+font-weight:600;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+}
+
+th{
+background:#38bdf8;
+padding:14px;
+color:#000;
+}
+
+td{
+padding:14px;
+border-bottom:1px solid #334155;
+}
+
+.status{
+padding:6px 12px;
+border-radius:20px;
+font-size:12px;
+font-weight:bold;
+}
+
+.active{
+background:#22c55e;
+color:white;
+}
+
+.inactive{
+background:#ef4444;
+color:white;
+}
+
+.delete-btn{
+background:#ef4444;
+color:white;
+border:none;
+padding:8px 12px;
+border-radius:8px;
+cursor:pointer;
+}
+
+.edit-btn{
+background:#22c55e;
+color:white;
+border:none;
+padding:8px 12px;
+border-radius:8px;
+cursor:pointer;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+<div class="logo">
+📊 Data Analytics
+</div>
+
+<ul>
+<li><a href="./dasboard.html">Dashboard</a></li>
+<li><a href="./Analytics.html">Analytics</a></li>
+<li><a href="./Reports.html">Reports</a></li>
+<li><a href="./Users.html">Users</a></li>
+<li><a href="./Revenue.html">Revenue</a></li>
+<li><a href="./AI Insights.html">AI Insights</a></li>
+<li><a href="./Settings.html">Settings</a></li>
+</ul>
+
+</div>
+
+<div class="main">
+
+<header>
+
+<h1>User Management</h1>
+
+</header>
+
+<!-- USER STATS -->
+
+<div class="user-stats">
+
+<div class="user-card">
+<h3>Total Users</h3>
+<h2>24,521</h2>
+</div>
+
+<div class="user-card">
+<h3>Active Users</h3>
+<h2>18,340</h2>
+</div>
+
+<div class="user-card">
+<h3>Inactive Users</h3>
+<h2>6,181</h2>
+</div>
+
+<div class="user-card">
+<h3>Premium Users</h3>
+<h2>4,290</h2>
+</div>
+
+</div>
+
+<!-- USER PANEL -->
+
+<div class="user-panel">
+
+<div class="user-actions">
+
+<input
+type="text"
+id="searchUser"
+placeholder="Search User..."
+onkeyup="searchUsers()">
+
+<button
+class="btn"
+onclick="addUser()">
+Add User
+</button>
+
+</div>
+
+<table id="userTable">
+
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>Email</th>
+<th>Status</th>
+<th>Action</th>
+</tr>
+
+<tr>
+<td>101</td>
+<td>Akash</td>
+<td>akash@email.com</td>
+<td>
+<span class="status active">
+Active
+</span>
+</td>
+<td>
+<button class="edit-btn">
+Edit
+</button>
+
+<button
+class="delete-btn"
+onclick="deleteRow(this)">
+Delete
+</button>
+</td>
+</tr>
+
+<tr>
+<td>102</td>
+<td>John</td>
+<td>john@email.com</td>
+<td>
+<span class="status active">
+Active
+</span>
+</td>
+<td>
+<button class="edit-btn">
+Edit
+</button>
+
+<button
+class="delete-btn"
+onclick="deleteRow(this)">
+Delete
+</button>
+</td>
+</tr>
+
+<tr>
+<td>103</td>
+<td>Emma</td>
+<td>emma@email.com</td>
+<td>
+<span class="status inactive">
+Inactive
+</span>
+</td>
+<td>
+<button class="edit-btn">
+Edit
+</button>
+
+<button
+class="delete-btn"
+onclick="deleteRow(this)">
+Delete
+</button>
+</td>
+</tr>
+
+</table>
+
+</div>
+
+</div>
+
+<script>
+
+/* SEARCH USERS */
+
+function searchUsers(){
+
+let input =
+document.getElementById(
+"searchUser"
+).value.toLowerCase();
+
+let rows =
+document.querySelectorAll(
+"#userTable tr"
+);
+
+rows.forEach((row,index)=>{
+
+if(index===0) return;
+
+let text =
+row.innerText.toLowerCase();
+
+row.style.display =
+text.includes(input)
+? ""
+: "none";
+
+});
+
+}
+
+/* ADD USER */
+
+function addUser(){
+
+let table =
+document.getElementById(
+"userTable"
+);
+
+let row =
+table.insertRow(-1);
+
+row.innerHTML=`
+
+<td>${Math.floor(Math.random()*1000)}</td>
+
+<td>New User</td>
+
+<td>newuser@email.com</td>
+
+<td>
+<span class="status active">
+Active
+</span>
+</td>
+
+<td>
+
+<button class="edit-btn">
+Edit
+</button>
+
+<button
+class="delete-btn"
+onclick="deleteRow(this)">
+Delete
+</button>
+
+</td>
+
+`;
+
+alert("New User Added");
+
+}
+
+/* DELETE USER */
+
+function deleteRow(btn){
+
+let row =
+btn.parentNode.parentNode;
+
+row.remove();
+
+alert("User Deleted");
+
+}
+
+</script>
+
+</body>
+</html>

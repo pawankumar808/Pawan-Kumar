@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Old Calculator</title>
+
+<style>
+body{
+    background:#c0c0c0;
+    font-family:Tahoma,sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.calculator{
+    background:#808080;
+    padding:15px;
+    border:4px solid #666;
+    border-radius:5px;
+    box-shadow:5px 5px 10px rgba(0,0,0,0.5);
+}
+
+#display{
+    width:100%;
+    height:50px;
+    font-size:24px;
+    text-align:right;
+    margin-bottom:10px;
+    padding-right:10px;
+    border:2px inset #fff;
+    background:#e8e8e8;
+}
+
+.buttons{
+    display:grid;
+    grid-template-columns:repeat(4,60px);
+    gap:5px;
+}
+
+button{
+    height:50px;
+    font-size:20px;
+    border:2px outset #fff;
+    background:#dcdcdc;
+    cursor:pointer;
+}
+
+button:active{
+    border:2px inset #fff;
+}
+
+
+.old-btn{
+    padding:12px 25px;
+    font-size:16px;
+    font-family:Tahoma, Arial, sans-serif;
+    background:#d4d0c8;
+    color:#000;
+    border-top:2px solid #ffffff;
+    border-left:2px solid #ffffff;
+    border-right:2px solid #808080;
+    border-bottom:2px solid #808080;
+    cursor:pointer;
+}
+
+.old-btn:hover{
+    background:#e4e0d8;
+}
+
+.old-btn:active{
+    border-top:2px solid #808080;
+    border-left:2px solid #808080;
+    border-right:2px solid #ffffff;
+    border-bottom:2px solid #ffffff;
+}
+</style>
+</head>
+<body>
+
+<div class="calculator">
+
+<input type="text" id="display" readonly>
+
+<div class="buttons">
+<button onclick="clearDisplay()">C</button>
+<button onclick="append('/')">/</button>
+<button onclick="append('*')">*</button>
+<button onclick="backspace()">←</button>
+
+<button onclick="append('7')">7</button>
+<button onclick="append('8')">8</button>
+<button onclick="append('9')">9</button>
+<button onclick="append('-')">-</button>
+
+<button onclick="append('4')">4</button>
+<button onclick="append('5')">5</button>
+<button onclick="append('6')">6</button>
+<button onclick="append('+')">+</button>
+
+<button onclick="append('1')">1</button>
+<button onclick="append('2')">2</button>
+<button onclick="append('3')">3</button>
+<button onclick="calculate()">=</button>
+
+<button style="grid-column:span 2;" onclick="append('0')">0</button>
+<button onclick="append('.')">.</button>
+<button onclick="calculate()">=</button>
+</div>
+
+</div>
+
+<button class="old-btn" onclick="window.location.href='new-calculator.html'">
+    Back Option
+</button>
+
+<script>
+const display = document.getElementById("display");
+
+function append(value){
+    display.value += value;
+}
+
+function clearDisplay(){
+    display.value = "";
+}
+
+function backspace(){
+    display.value = display.value.slice(0,-1);
+}
+
+function calculate(){
+    try{
+        display.value = eval(display.value);
+    }catch{
+        display.value = "Error";
+    }
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luxury Portfolio</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:#050505;
+color:#fff;
+overflow-x:hidden;
+}
+
+/* ===================
+NAVBAR
+=================== */
+
+nav{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+padding:25px 8%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:rgba(0,0,0,.85);
+backdrop-filter:blur(15px);
+z-index:1000;
+border-bottom:1px solid rgba(212,175,55,.15);
+}
+
+.logo{
+font-size:32px;
+font-weight:800;
+color:#d4af37;
+letter-spacing:2px;
+}
+
+nav ul{
+display:flex;
+gap:35px;
+list-style:none;
+}
+
+nav ul li a{
+text-decoration:none;
+color:white;
+font-weight:500;
+transition:.4s;
+}
+
+nav ul li a:hover{
+color:#d4af37;
+}
+
+.hire-btn{
+padding:12px 30px;
+background:#d4af37;
+color:black;
+font-weight:700;
+border-radius:50px;
+text-decoration:none;
+transition:.4s;
+}
+
+.hire-btn:hover{
+transform:translateY(-4px);
+box-shadow:0 0 30px rgba(212,175,55,.5);
+}
+
+/* ===================
+HERO
+=================== */
+
+.hero{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:0 10%;
+background:
+linear-gradient(
+135deg,
+#050505,
+#0f0f0f,
+#050505
+);
+position:relative;
+overflow:hidden;
+}
+
+.hero::before{
+content:'';
+position:absolute;
+width:700px;
+height:700px;
+background:radial-gradient(
+rgba(212,175,55,.12),
+transparent 70%
+);
+border-radius:50%;
+}
+
+.hero-content{
+max-width:900px;
+z-index:2;
+}
+
+.hero-content h3{
+font-size:28px;
+color:#d4af37;
+margin-bottom:10px;
+}
+
+.hero-content h1{
+font-size:90px;
+font-weight:800;
+margin-bottom:15px;
+}
+
+.hero-content h2{
+font-size:38px;
+color:#d4af37;
+margin-bottom:25px;
+}
+
+.hero-content p{
+font-size:20px;
+line-height:1.8;
+color:#bdbdbd;
+margin-bottom:35px;
+}
+
+.hero-buttons{
+display:flex;
+justify-content:center;
+gap:20px;
+}
+
+.gold-btn{
+padding:15px 40px;
+background:#d4af37;
+color:black;
+font-weight:700;
+text-decoration:none;
+border-radius:50px;
+transition:.4s;
+}
+
+.gold-btn:hover{
+transform:translateY(-5px);
+box-shadow:0 0 40px rgba(212,175,55,.5);
+}
+
+.outline-btn{
+padding:15px 40px;
+border:2px solid #d4af37;
+color:#d4af37;
+text-decoration:none;
+border-radius:50px;
+transition:.4s;
+}
+
+.outline-btn:hover{
+background:#d4af37;
+color:black;
+}
+
+/* ===================
+SECTION TITLE
+=================== */
+
+.section-title{
+text-align:center;
+font-size:48px;
+font-weight:700;
+margin-bottom:50px;
+color:#d4af37;
+}
+
+/* ===================
+ABOUT
+=================== */
+
+.about{
+padding:120px 10%;
+}
+
+.about-box{
+background:#0c0c0c;
+padding:50px;
+border-radius:25px;
+border:1px solid rgba(212,175,55,.2);
+}
+
+.about-text h2{
+font-size:40px;
+margin-bottom:20px;
+}
+
+.about-text p{
+font-size:18px;
+line-height:1.8;
+color:#bdbdbd;
+}
+
+/* ===================
+SKILLS
+=================== */
+
+.skills{
+padding:120px 10%;
+}
+
+.skill{
+margin-bottom:30px;
+}
+
+.skill p{
+margin-bottom:10px;
+font-size:18px;
+}
+
+.bar{
+height:14px;
+background:#222;
+border-radius:20px;
+overflow:hidden;
+}
+
+.progress{
+height:100%;
+background:#d4af37;
+border-radius:20px;
+}
+
+.html{
+width:95%;
+}
+
+.css{
+width:90%;
+}
+
+.js{
+width:85%;
+}
+
+/* ===================
+SERVICES
+=================== */
+
+.services{
+padding:120px 10%;
+}
+
+.service-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:30px;
+}
+
+.card{
+background:#0c0c0c;
+padding:40px;
+border-radius:25px;
+text-align:center;
+transition:.5s;
+border:1px solid rgba(212,175,55,.1);
+}
+
+.card:hover{
+transform:translateY(-10px);
+box-shadow:0 0 40px rgba(212,175,55,.15);
+}
+
+.card i{
+font-size:50px;
+color:#d4af37;
+margin-bottom:20px;
+}
+
+.card h3{
+font-size:24px;
+}
+
+/* ===================
+PROJECTS
+=================== */
+
+.projects{
+padding:120px 10%;
+}
+
+.project-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:30px;
+}
+
+.project-card{
+height:300px;
+border-radius:25px;
+background:#0c0c0c;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:28px;
+font-weight:700;
+border:1px solid rgba(212,175,55,.15);
+transition:.5s;
+}
+
+.project-card:hover{
+transform:scale(1.04);
+box-shadow:0 0 40px rgba(212,175,55,.2);
+}
+
+/* ===================
+CONTACT
+=================== */
+
+.contact{
+padding:120px 10%;
+}
+
+form{
+max-width:700px;
+margin:auto;
+display:flex;
+flex-direction:column;
+gap:20px;
+}
+
+input,
+textarea{
+padding:18px;
+background:#0c0c0c;
+border:1px solid rgba(212,175,55,.2);
+border-radius:15px;
+color:white;
+outline:none;
+}
+
+textarea{
+height:180px;
+resize:none;
+}
+
+form button{
+padding:16px;
+background:#d4af37;
+color:black;
+font-weight:700;
+border:none;
+border-radius:15px;
+cursor:pointer;
+transition:.4s;
+}
+
+form button:hover{
+box-shadow:0 0 30px rgba(212,175,55,.4);
+}
+
+/* ===================
+FOOTER
+=================== */
+
+footer{
+padding:40px;
+text-align:center;
+border-top:1px solid rgba(212,175,55,.15);
+color:#aaa;
+}
+
+/* ===================
+RESPONSIVE
+=================== */
+
+@media(max-width:991px){
+
+.hero-content h1{
+font-size:60px;
+}
+
+.hero-content h2{
+font-size:28px;
+}
+
+.service-grid,
+.project-grid{
+grid-template-columns:1fr;
+}
+
+nav ul{
+display:none;
+}
+
+}
+
+@media(max-width:600px){
+
+.hero-content h1{
+font-size:42px;
+}
+
+.hero-content h2{
+font-size:22px;
+}
+
+.hero-buttons{
+flex-direction:column;
+}
+
+.section-title{
+font-size:34px;
+}
+
+}
+
+
+.show{
+animation:fadeUp .8s ease forwards;
+}
+
+@keyframes fadeUp{
+from{
+opacity:0;
+transform:translateY(50px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+.cursor-glow{
+position:fixed;
+width:30px;
+height:30px;
+background:rgba(212,175,55,.4);
+border-radius:50%;
+pointer-events:none;
+filter:blur(15px);
+transform:translate(-50%,-50%);
+z-index:9999;
+}
+
+.top-btn{
+position:fixed;
+bottom:20px;
+right:20px;
+width:55px;
+height:55px;
+border:none;
+border-radius:50%;
+background:#d4af37;
+color:#000;
+font-size:22px;
+font-weight:bold;
+cursor:pointer;
+display:none;
+z-index:999;
+}
+
+.live-clock{
+position:fixed;
+top:20px;
+right:20px;
+background:#111;
+padding:10px 18px;
+border-radius:12px;
+border:1px solid rgba(212,175,55,.2);
+z-index:999;
+}
+
+.ripple{
+position:absolute;
+width:20px;
+height:20px;
+background:rgba(255,255,255,.4);
+border-radius:50%;
+transform:scale(0);
+animation:ripple .6s linear;
+}
+
+@keyframes ripple{
+to{
+transform:scale(15);
+opacity:0;
+}
+}
+
+.floating-stats{
+display:flex;
+justify-content:center;
+gap:30px;
+padding:60px 20px;
+background:#080808;
+}
+
+.stat-box{
+background:#111;
+padding:30px;
+border-radius:20px;
+text-align:center;
+border:1px solid rgba(212,175,55,.2);
+}
+
+.stat-box h2{
+color:#d4af37;
+font-size:40px;
+}
+</style>
+<body>
+
+<!-- NAVBAR -->
+
+<nav>
+
+<div class="logo">
+PAWAN
+</div>
+
+<ul>
+
+<li><a href="./Live Demo3.html" target="_blank">Home</a></li>
+<li><a href="#">About</a></li>
+<li><a href="./Services.html" target="_blank">Skills</a></li>
+<li><a href="./ProjectsFile.html" target="_blank">Projects</a></li>
+<li><a href="./ContactUS.html" target="_blank">Contact</a></li>
+
+</ul>
+
+<a href="./ContactUS.html" class="hire-btn" target="_blank">
+Hire Me
+</a>
+
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div class="hero-content">
+
+<h3>Hello, I'm</h3>
+
+<h1>Pawan Kumar</h1>
+
+<h2>Web Developer & Designer</h2>
+
+<p>
+Creating modern websites with
+premium user experiences.
+</p>
+
+<div class="hero-buttons">
+
+<a href="./potfolio.html" class="gold-btn" target="_blank">
+View Portfolio
+</a>
+
+<a href="./ContactUS.html" class="outline-btn" target="_blank">
+Contact Me
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section class="about">
+
+<div class="section-title">
+About Me
+</div>
+
+<div class="about-box">
+
+<div class="about-text">
+
+<h2>Luxury Web Designer</h2>
+
+<p>
+I create modern websites,
+dashboards and premium digital
+experiences with attention to
+every detail.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- SKILLS -->
+
+<section class="skills">
+
+<div class="section-title">
+My Skills
+</div>
+
+<div class="skill">
+
+<p>HTML</p>
+
+<div class="bar">
+<div class="progress html"></div>
+</div>
+
+</div>
+
+<div class="skill">
+
+<p>CSS</p>
+
+<div class="bar">
+<div class="progress css"></div>
+</div>
+
+</div>
+
+<div class="skill">
+
+<p>JavaScript</p>
+
+<div class="bar">
+<div class="progress js"></div>
+</div>
+
+</div>
+
+</section>
+
+<!-- SERVICES -->
+
+<section class="services">
+
+<div class="section-title">
+Services
+</div>
+
+<div class="service-grid">
+
+<div class="card">
+<i class="fas fa-laptop-code"></i>
+<h3>Web Development</h3>
+</div>
+
+<div class="card">
+<i class="fas fa-palette"></i>
+<h3>UI Design</h3>
+</div>
+
+<div class="card">
+<i class="fas fa-chart-line"></i>
+<h3>SEO Optimization</h3>
+</div>
+
+</div>
+
+</section>
+
+<!-- PROJECTS -->
+
+<section class="projects">
+
+<div class="section-title">
+Projects
+</div>
+
+<div class="project-grid">
+
+<div class="project-card">
+Project 1
+</div>
+
+<div class="project-card">
+Project 2
+</div>
+
+<div class="project-card">
+Project 3
+</div>
+
+</div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact">
+
+<div class="section-title">
+Contact Me
+</div>
+
+<form>
+
+<input type="text"
+placeholder="Your Name">
+
+<input type="email"
+placeholder="Your Email">
+
+<textarea
+placeholder="Message">
+</textarea>
+
+<button>
+Send Message
+</button>
+
+</form>
+
+</section>
+
+<footer>
+
+© 2026 Akash Portfolio
+
+</footer>
+
+<script>
+    // ======================================
+// LUXURY PORTFOLIO JAVASCRIPT
+// ======================================
+
+// TYPING EFFECT
+
+const profession =
+document.querySelector(".hero-content h2");
+
+const words = [
+"Web Developer",
+"UI/UX Designer",
+"Frontend Expert",
+"Creative Freelancer",
+"Luxury Website Designer"
+];
+
+let wordIndex = 0;
+
+setInterval(()=>{
+
+profession.style.opacity = "0";
+
+setTimeout(()=>{
+
+profession.innerHTML =
+words[wordIndex];
+
+profession.style.opacity = "1";
+
+wordIndex++;
+
+if(wordIndex >= words.length){
+wordIndex = 0;
+}
+
+},500);
+
+},3000);
+
+// ======================================
+// SCROLL REVEAL ANIMATION
+// ======================================
+
+const observer =
+new IntersectionObserver((entries)=>{
+
+entries.forEach(entry=>{
+
+if(entry.isIntersecting){
+
+entry.target.classList.add("show");
+
+}
+
+});
+
+},{
+threshold:0.2
+});
+
+document
+.querySelectorAll(
+".about-box,.card,.project-card,.skill,.contact form"
+)
+.forEach(el=>{
+
+observer.observe(el);
+
+});
+
+// ======================================
+// COUNTER ANIMATION
+// ======================================
+
+const stats = document.createElement("section");
+
+stats.className = "floating-stats";
+
+stats.innerHTML = `
+<div class="stat-box">
+<h2 class="counter" data-target="150">0</h2>
+<p>Projects</p>
+</div>
+
+<div class="stat-box">
+<h2 class="counter" data-target="95">0</h2>
+<p>Clients</p>
+</div>
+
+<div class="stat-box">
+<h2 class="counter" data-target="8">0</h2>
+<p>Years Exp.</p>
+</div>
+`;
+
+document.body.appendChild(stats);
+
+const counters =
+document.querySelectorAll(".counter");
+
+counters.forEach(counter=>{
+
+const target =
++counter.dataset.target;
+
+let count = 0;
+
+function updateCounter(){
+
+if(count < target){
+
+count += Math.ceil(target/50);
+
+counter.innerText = count;
+
+requestAnimationFrame(updateCounter);
+
+}else{
+
+counter.innerText = target;
+
+}
+
+}
+
+updateCounter();
+
+});
+
+// ======================================
+// PREMIUM CURSOR GLOW
+// ======================================
+
+const cursor =
+document.createElement("div");
+
+cursor.className = "cursor-glow";
+
+document.body.appendChild(cursor);
+
+document.addEventListener(
+"mousemove",
+(e)=>{
+
+cursor.style.left =
+e.clientX + "px";
+
+cursor.style.top =
+e.clientY + "px";
+
+});
+
+// ======================================
+// PROJECT CARD EFFECT
+// ======================================
+
+const cards =
+document.querySelectorAll(
+".project-card"
+);
+
+cards.forEach(card=>{
+
+card.addEventListener(
+"mousemove",
+(e)=>{
+
+const x =
+e.offsetX;
+
+const y =
+e.offsetY;
+
+card.style.background =
+`radial-gradient(circle at ${x}px ${y}px,
+rgba(212,175,55,.2),
+#0c0c0c)`;
+
+});
+
+card.addEventListener(
+"mouseleave",
+()=>{
+
+card.style.background =
+"#0c0c0c";
+
+});
+
+});
+
+// ======================================
+// RIPPLE EFFECT
+// ======================================
+
+const buttons =
+document.querySelectorAll(
+"a,button"
+);
+
+buttons.forEach(btn=>{
+
+btn.addEventListener(
+"click",
+function(e){
+
+const ripple =
+document.createElement("span");
+
+ripple.classList.add(
+"ripple"
+);
+
+const rect =
+this.getBoundingClientRect();
+
+ripple.style.left =
+e.clientX - rect.left + "px";
+
+ripple.style.top =
+e.clientY - rect.top + "px";
+
+this.appendChild(ripple);
+
+setTimeout(()=>{
+ripple.remove();
+},600);
+
+});
+
+});
+
+// ======================================
+// NAVBAR ACTIVE ON SCROLL
+// ======================================
+
+window.addEventListener(
+"scroll",
+()=>{
+
+const nav =
+document.querySelector("nav");
+
+if(window.scrollY > 50){
+
+nav.style.background =
+"rgba(0,0,0,.95)";
+
+}else{
+
+nav.style.background =
+"rgba(0,0,0,.85)";
+
+}
+
+});
+
+// ======================================
+// TOP BUTTON
+// ======================================
+
+const topBtn =
+document.createElement("button");
+
+topBtn.innerHTML = "↑";
+
+topBtn.className =
+"top-btn";
+
+document.body.appendChild(topBtn);
+
+window.addEventListener(
+"scroll",
+()=>{
+
+if(window.scrollY > 400){
+
+topBtn.style.display =
+"block";
+
+}else{
+
+topBtn.style.display =
+"none";
+
+}
+
+});
+
+topBtn.addEventListener(
+"click",
+()=>{
+
+window.scrollTo({
+top:0,
+behavior:"smooth"
+});
+
+});
+
+// ======================================
+// LIVE CLOCK
+// ======================================
+
+const clock =
+document.createElement("div");
+
+clock.className =
+"live-clock";
+
+document.body.appendChild(clock);
+
+function updateClock(){
+
+const now = new Date();
+
+clock.innerHTML =
+now.toLocaleTimeString();
+
+}
+
+setInterval(updateClock,1000);
+
+// ======================================
+// PAGE LOADER
+// ======================================
+
+window.addEventListener(
+"load",
+()=>{
+
+document.body.style.opacity="0";
+
+setTimeout(()=>{
+
+document.body.style.transition="1s";
+
+document.body.style.opacity="1";
+
+},100);
+
+});
+
+// ======================================
+// TITLE ANIMATION
+// ======================================
+
+const titles = [
+
+"👑 Luxury Portfolio",
+"✨ Premium Designer",
+"🚀 Web Developer",
+"💎 Creative Portfolio"
+
+];
+
+let titleIndex = 0;
+
+setInterval(()=>{
+
+document.title =
+titles[titleIndex];
+
+titleIndex++;
+
+if(titleIndex >= titles.length){
+
+titleIndex = 0;
+
+}
+
+},3000);
+
+// ======================================
+// CONTACT FORM
+// ======================================
+
+const form =
+document.querySelector("form");
+
+if(form){
+
+form.addEventListener(
+"submit",
+(e)=>{
+
+e.preventDefault();
+
+alert(
+"✅ Message Sent Successfully!"
+);
+
+});
+
+}
+</script>
+
+</body>
+</html>

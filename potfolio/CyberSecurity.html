@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cyber Security Dashboard</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<style>
+    *{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+:root{
+--bg:#050816;
+--card:#0b1220;
+--sidebar:#08111f;
+--blue:#00cfff;
+--green:#00ff88;
+--red:#ff4d4d;
+--text:#ffffff;
+}
+
+body{
+background:var(--bg);
+color:var(--text);
+display:flex;
+min-height:100vh;
+overflow-x:hidden;
+}
+
+/* Sidebar */
+
+.sidebar{
+width:250px;
+background:var(--sidebar);
+padding:20px;
+border-right:1px solid rgba(255,255,255,.08);
+position:fixed;
+left:0;
+top:0;
+bottom:0;
+}
+
+.logo{
+font-size:24px;
+font-weight:700;
+color:var(--blue);
+margin-bottom:30px;
+text-align:center;
+}
+
+.logo i{
+margin-right:10px;
+}
+
+.sidebar ul{
+list-style:none;
+}
+
+.sidebar li{
+padding:15px;
+margin-bottom:12px;
+border-radius:12px;
+cursor:pointer;
+display:flex;
+align-items:center;
+gap:12px;
+transition:.3s;
+}
+
+.sidebar li:hover{
+background:#10203d;
+transform:translateX(5px);
+}
+
+.sidebar li.active{
+background:#10203d;
+box-shadow:0 0 20px rgba(0,207,255,.3);
+}
+
+.sidebar li i{
+font-size:18px;
+color:var(--blue);
+}
+
+/* Main */
+
+.main{
+margin-left:250px;
+padding:25px;
+width:100%;
+}
+
+.header h1{
+font-size:42px;
+font-weight:800;
+letter-spacing:2px;
+}
+
+.header p{
+opacity:.7;
+margin-top:8px;
+}
+
+/* Top Grid */
+
+.top-grid{
+display:grid;
+grid-template-columns:2fr 1fr 1fr;
+gap:20px;
+margin-top:25px;
+}
+
+.shield-card,
+.status-card,
+.card,
+.activity,
+.attack-map{
+background:var(--card);
+border-radius:20px;
+padding:20px;
+border:1px solid rgba(255,255,255,.05);
+box-shadow:0 0 30px rgba(0,180,255,.08);
+}
+
+/* Shield */
+
+.shield{
+height:280px;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:130px;
+color:var(--blue);
+text-shadow:
+0 0 20px var(--blue),
+0 0 40px var(--blue),
+0 0 60px var(--blue);
+animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+
+0%{
+transform:scale(1);
+}
+
+50%{
+transform:scale(1.08);
+}
+
+100%{
+transform:scale(1);
+}
+
+}
+
+/* Status */
+
+.status-card h3{
+margin-bottom:15px;
+font-size:15px;
+opacity:.8;
+}
+
+.status-card h2{
+font-size:32px;
+margin-bottom:10px;
+}
+
+.green{
+color:var(--green);
+}
+
+.red{
+color:var(--red);
+}
+
+/* Mini Chart */
+
+.mini-chart{
+display:flex;
+gap:8px;
+margin-top:20px;
+align-items:flex-end;
+height:80px;
+}
+
+.mini-chart div{
+width:15px;
+background:var(--blue);
+border-radius:8px;
+animation:bars 2s infinite alternate;
+}
+
+.mini-chart div:nth-child(1){
+height:20px;
+}
+
+.mini-chart div:nth-child(2){
+height:45px;
+}
+
+.mini-chart div:nth-child(3){
+height:70px;
+}
+
+.mini-chart div:nth-child(4){
+height:35px;
+}
+
+.mini-chart div:nth-child(5){
+height:60px;
+}
+
+@keyframes bars{
+
+from{
+opacity:.5;
+}
+
+to{
+opacity:1;
+}
+
+}
+
+/* Stats */
+
+.stats{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:20px;
+margin-top:20px;
+}
+
+.card h4{
+font-size:15px;
+opacity:.8;
+}
+
+.card h2{
+font-size:36px;
+margin:12px 0;
+}
+
+/* Bottom */
+
+.bottom-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:20px;
+margin-top:20px;
+}
+
+.activity h3,
+.attack-map h3{
+margin-bottom:15px;
+}
+
+.activity ul{
+list-style:none;
+}
+
+.activity li{
+padding:12px;
+margin-bottom:10px;
+background:#111c2d;
+border-radius:10px;
+}
+
+/* Attack Map */
+
+.world{
+height:250px;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:90px;
+animation:rotateEarth 15s linear infinite;
+}
+
+@keyframes rotateEarth{
+
+from{
+transform:rotate(0deg);
+}
+
+to{
+transform:rotate(360deg);
+}
+
+}
+
+/* Scan Button */
+
+#scanBtn{
+margin-top:20px;
+padding:14px 25px;
+background:linear-gradient(45deg,#00cfff,#0077ff);
+border:none;
+border-radius:12px;
+color:white;
+font-size:16px;
+cursor:pointer;
+font-weight:700;
+}
+
+#scanBtn:hover{
+box-shadow:0 0 25px rgba(0,207,255,.5);
+}
+
+#result{
+margin-top:15px;
+font-size:18px;
+}
+
+/* Mobile */
+
+@media(max-width:992px){
+
+.main{
+margin-left:0;
+}
+
+.sidebar{
+position:relative;
+width:100%;
+height:auto;
+}
+
+body{
+flex-direction:column;
+}
+
+.top-grid{
+grid-template-columns:1fr;
+}
+
+.stats{
+grid-template-columns:1fr;
+}
+
+.bottom-grid{
+grid-template-columns:1fr;
+}
+
+.header h1{
+font-size:30px;
+}
+
+}
+
+
+.notification{
+position:fixed;
+right:20px;
+bottom:20px;
+background:#081321;
+padding:15px 20px;
+border-radius:12px;
+border:1px solid #00cfff;
+box-shadow:0 0 20px rgba(0,207,255,.3);
+opacity:0;
+transform:translateY(30px);
+transition:.4s;
+z-index:9999;
+}
+
+.notification.show{
+opacity:1;
+transform:translateY(0);
+}
+
+.scan-box,
+.scan-success{
+background:#081321;
+padding:20px;
+border-radius:15px;
+margin-top:15px;
+border:1px solid rgba(255,255,255,.08);
+}
+</style>
+
+<body>
+
+<div class="sidebar">
+
+<div class="logo">
+<i class="fa-solid fa-shield-halved"></i>
+Pawan Kumar
+</div>
+
+<ul>
+
+<li class="active">
+<i class="fa-solid fa-house"></i>
+<span>Dashboard</span>
+</li>
+
+<li>
+<i class="fa-solid fa-triangle-exclamation"></i>
+<span>Threats</span>
+</li>
+
+<li>
+<i class="fa-solid fa-magnifying-glass"></i>
+<span>Scan</span>
+</li>
+
+<li>
+<i class="fa-solid fa-fire"></i>
+<span>Firewall</span>
+</li>
+
+<li>
+<i class="fa-solid fa-bug"></i>
+<span>Malware</span>
+</li>
+
+<li>
+<i class="fa-solid fa-chart-line"></i>
+<span>Reports</span>
+</li>
+
+<li>
+<i class="fa-solid fa-gear"></i>
+<span>Settings</span>
+</li>
+
+</ul>
+
+</div>
+
+<div class="main">
+
+<div class="header">
+
+<h1>CYBER SECURITY</h1>
+
+<p>System Protection Dashboard</p>
+
+</div>
+
+<div class="top-grid">
+
+<div class="shield-card">
+
+<div class="shield">
+
+<i class="fa-solid fa-shield-halved"></i>
+
+</div>
+
+</div>
+
+<div class="status-card">
+
+<h3>System Status</h3>
+
+<h2 class="green">Secure</h2>
+
+<p>All systems are active</p>
+
+</div>
+
+<div class="status-card">
+
+<h3>Threat Detected</h3>
+
+<h2 class="red">7</h2>
+
+<p>Last 24 Hours</p>
+
+<div class="mini-chart">
+<div></div>
+<div></div>
+<div></div>
+<div></div>
+<div></div>
+</div>
+
+</div>
+
+<div class="status-card">
+
+<h3>Firewall</h3>
+
+<h2 class="green">Active</h2>
+
+<p>Traffic Monitored</p>
+
+</div>
+
+<div class="status-card">
+
+<h3>Password Strength</h3>
+
+<h2 class="green">Strong</h2>
+
+<p>Very Secure</p>
+
+</div>
+
+</div>
+
+<div class="stats">
+
+<div class="card">
+
+<h4>Total Scans</h4>
+
+<h2>1,254</h2>
+
+<span class="green">+12%</span>
+
+</div>
+
+<div class="card">
+
+<h4>Vulnerabilities</h4>
+
+<h2>23</h2>
+
+<span class="green">-8%</span>
+
+</div>
+
+<div class="card">
+
+<h4>Security Score</h4>
+
+<h2>98%</h2>
+
+<span class="green">Excellent</span>
+
+</div>
+
+</div>
+
+<div class="bottom-grid">
+
+<div class="activity">
+
+<h3>Recent Activity</h3>
+
+<ul>
+
+<li>✅ Malware Blocked</li>
+
+<li>✅ Suspicious Login Detected</li>
+
+<li>✅ Firewall Rule Updated</li>
+
+<li>✅ System Scan Completed</li>
+
+</ul>
+
+</div>
+
+<div class="attack-map">
+
+<h3>Attack Map</h3>
+
+<div class="world">
+
+🌍
+
+</div>
+
+</div>
+
+</div>
+
+<button id="scanBtn">
+
+Run Security Scan
+
+</button>
+
+<div id="result"></div>
+
+</div>
+
+<script>
+// CYBER SECURITY DASHBOARD
+
+const scanBtn = document.getElementById("scanBtn");
+const result = document.getElementById("result");
+
+// Fake Database
+
+let securityScore = 98;
+let threats = 7;
+let scans = 1254;
+
+// Run Scan
+
+scanBtn.addEventListener("click", runScan);
+
+function runScan() {
+
+scanBtn.disabled = true;
+
+let progress = 0;
+
+result.innerHTML = `
+<div class="scan-box">
+🔍 Initializing Security Scan...
+</div>
+`;
+
+const interval = setInterval(() => {
+
+progress += 10;
+
+result.innerHTML = `
+<div class="scan-box">
+🛡️ Scanning System... ${progress}%
+</div>
+`;
+
+if (progress >= 100) {
+
+clearInterval(interval);
+
+finishScan();
+
+}
+
+}, 400);
+
+}
+
+// Finish Scan
+
+function finishScan() {
+
+scans++;
+
+let randomThreats = Math.floor(Math.random() * 4);
+
+threats += randomThreats;
+
+if (threats > 15) {
+threats = 3;
+}
+
+result.innerHTML = `
+<div class="scan-success">
+✅ Scan Completed Successfully
+<br><br>
+Threats Found : ${randomThreats}
+<br>
+Security Score : ${securityScore}%
+</div>
+`;
+
+scanBtn.disabled = false;
+
+addActivityLog(
+`Security Scan Completed - ${new Date().toLocaleTimeString()}`
+);
+
+showNotification(
+"Security Scan Finished"
+);
+
+}
+
+// ==========================
+// ACTIVITY LOGS
+// ==========================
+
+function addActivityLog(message){
+
+const activityList =
+document.querySelector(".activity ul");
+
+const li =
+document.createElement("li");
+
+li.innerHTML = "✅ " + message;
+
+activityList.prepend(li);
+
+if(activityList.children.length > 8){
+
+activityList.removeChild(
+activityList.lastElementChild
+);
+
+}
+
+}
+
+// ==========================
+// NOTIFICATION
+// ==========================
+
+function showNotification(text){
+
+const notify =
+document.createElement("div");
+
+notify.className = "notification";
+
+notify.innerHTML = `
+🔔 ${text}
+`;
+
+document.body.appendChild(notify);
+
+setTimeout(() => {
+
+notify.classList.add("show");
+
+},100);
+
+setTimeout(() => {
+
+notify.remove();
+
+},4000);
+
+}
+
+// ==========================
+// LIVE SECURITY STATUS
+// ==========================
+
+setInterval(() => {
+
+const statuses = [
+
+"Monitoring Network",
+"Firewall Active",
+"Malware Blocked",
+"Threat Analysis Running",
+"Security Check Passed"
+
+];
+
+const randomStatus =
+statuses[Math.floor(
+Math.random() * statuses.length
+)];
+
+addActivityLog(randomStatus);
+
+},12000);
+
+// ==========================
+// LIVE CLOCK
+// ==========================
+
+const clock =
+document.createElement("div");
+
+clock.id = "liveClock";
+
+clock.style.position = "fixed";
+clock.style.top = "15px";
+clock.style.right = "20px";
+clock.style.color = "#00cfff";
+clock.style.fontWeight = "bold";
+clock.style.zIndex = "999";
+
+document.body.appendChild(clock);
+
+function updateClock(){
+
+const now = new Date();
+
+clock.innerHTML =
+now.toLocaleTimeString();
+
+}
+
+setInterval(updateClock,1000);
+
+updateClock();
+
+// ==========================
+// ATTACK MAP EFFECT
+// ==========================
+
+const world =
+document.querySelector(".world");
+
+setInterval(() => {
+
+world.style.transform =
+`scale(${1 + Math.random()*0.05})`;
+
+},1500);
+
+// ==========================
+// FAKE THREAT ALERTS
+// ==========================
+
+setInterval(() => {
+
+const alerts = [
+
+"Blocked Suspicious Login",
+"Firewall Updated",
+"Trojan Removed",
+"Network Attack Detected",
+"Phishing Link Blocked"
+
+];
+
+const randomAlert =
+alerts[Math.floor(
+Math.random()*alerts.length
+)];
+
+showNotification(randomAlert);
+
+},25000);
+
+// ==========================
+// START MESSAGE
+// ==========================
+
+window.onload = () => {
+
+showNotification(
+"Cyber Security Dashboard Loaded"
+);
+
+};
+</script>
+
+</body>
+</html>

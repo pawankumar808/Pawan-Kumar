@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NeoShop Login</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins,sans-serif;
+}
+
+body{
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:#060816;
+padding:20px;
+}
+
+.container{
+width:100%;
+max-width:420px;
+background:#111827;
+padding:30px;
+border-radius:25px;
+box-shadow:0 0 40px rgba(147,51,234,.25);
+}
+
+.logo{
+text-align:center;
+margin-bottom:25px;
+}
+
+.logo h1{
+color:#c77dff;
+}
+
+.tabs{
+display:flex;
+margin-bottom:25px;
+background:#1f2937;
+border-radius:15px;
+overflow:hidden;
+}
+
+.tab{
+flex:1;
+padding:12px;
+border:none;
+cursor:pointer;
+background:none;
+color:white;
+font-weight:600;
+}
+
+.tab.active{
+background:#9333ea;
+}
+
+.form{
+display:flex;
+flex-direction:column;
+gap:15px;
+}
+
+.input-box{
+position:relative;
+}
+
+.input-box input{
+width:100%;
+padding:14px;
+border:none;
+border-radius:12px;
+background:#1f2937;
+color:white;
+outline:none;
+}
+
+.input-box i{
+position:absolute;
+right:15px;
+top:16px;
+cursor:pointer;
+}
+
+.forgot{
+text-align:right;
+font-size:14px;
+}
+
+.forgot a{
+color:#c77dff;
+text-decoration:none;
+}
+
+.btn{
+padding:14px;
+border:none;
+border-radius:12px;
+background:linear-gradient(
+135deg,
+#9333ea,
+#d946ef
+);
+color:white;
+font-size:16px;
+font-weight:600;
+cursor:pointer;
+}
+
+.google-btn{
+padding:14px;
+border:none;
+border-radius:12px;
+background:white;
+color:black;
+font-weight:600;
+cursor:pointer;
+}
+
+.divider{
+text-align:center;
+margin:15px 0;
+color:#888;
+}
+
+.signup-form{
+display:none;
+}
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<div class="logo">
+<h1>NeoShop</h1>
+<p>Premium Shopping Experience</p>
+</div>
+
+<div class="tabs">
+<button class="tab active" id="loginTab">
+Login
+</button>
+
+<button class="tab" id="signupTab">
+Signup
+</button>
+</div>
+
+<!-- LOGIN -->
+
+<form class="form" id="loginForm">
+
+<input
+type="email"
+placeholder="Email Address"
+required>
+
+<div class="input-box">
+
+<input
+type="password"
+id="loginPassword"
+placeholder="Password"
+required>
+
+<i class="fas fa-eye"
+onclick="togglePassword('loginPassword',this)">
+</i>
+
+</div>
+
+<div class="forgot">
+<a href="#">Forgot Password?</a>
+</div>
+
+<button class="btn">
+Login
+</button>
+
+<div class="divider">
+OR
+</div>
+
+<button
+type="button"
+class="google-btn">
+<i class="fab fa-google"></i>
+Continue With Google
+</button>
+
+</form>
+
+<!-- SIGNUP -->
+
+<form
+class="form signup-form"
+id="signupForm">
+
+<input
+type="text"
+placeholder="Full Name"
+required>
+
+<input
+type="email"
+placeholder="Email Address"
+required>
+
+<div class="input-box">
+
+<input
+type="password"
+id="signupPassword"
+placeholder="Create Password"
+required>
+
+<i class="fas fa-eye"
+onclick="togglePassword('signupPassword',this)">
+</i>
+
+</div>
+
+<button class="btn">
+Create Account
+</button>
+
+</form>
+
+</div>
+
+<script>
+
+// TAB SWITCH
+
+const loginTab =
+document.getElementById("loginTab");
+
+const signupTab =
+document.getElementById("signupTab");
+
+const loginForm =
+document.getElementById("loginForm");
+
+const signupForm =
+document.getElementById("signupForm");
+
+loginTab.onclick=()=>{
+
+loginTab.classList.add("active");
+signupTab.classList.remove("active");
+
+loginForm.style.display="flex";
+signupForm.style.display="none";
+
+};
+
+signupTab.onclick=()=>{
+
+signupTab.classList.add("active");
+loginTab.classList.remove("active");
+
+signupForm.style.display="flex";
+loginForm.style.display="none";
+
+};
+
+// PASSWORD SHOW/HIDE
+
+function togglePassword(id,icon){
+
+const input =
+document.getElementById(id);
+
+if(input.type==="password"){
+
+input.type="text";
+icon.classList.remove("fa-eye");
+icon.classList.add("fa-eye-slash");
+
+}else{
+
+input.type="password";
+icon.classList.remove("fa-eye-slash");
+icon.classList.add("fa-eye");
+
+}
+
+}
+
+// LOGIN
+
+loginForm.addEventListener("submit",(e)=>{
+
+e.preventDefault();
+
+alert(
+"✅ Login Successful"
+);
+
+});
+
+// SIGNUP
+
+signupForm.addEventListener("submit",(e)=>{
+
+e.preventDefault();
+
+alert(
+"🎉 Account Created Successfully"
+);
+
+});
+
+</script>
+
+</body>
+</html>

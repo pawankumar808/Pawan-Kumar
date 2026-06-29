@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    *{
+margin:0; 
+padding:0;
+box-sizing:border-box;
+font-family:'Montserrat',sans-serif;
+}
+
+ 
+body{
+background:#0f172a;
+color:white;
+overflow-x:hidden;
+}
+
+.bg-animation{
+position:fixed;
+width:100%;
+height:100%;
+background:
+radial-gradient(circle at 20% 20%,#06b6d4 0%,transparent 20%),
+radial-gradient(circle at 80% 80%,#9333ea 0%,transparent 20%);
+z-index:-1;
+animation:move 10s infinite alternate;
+}
+
+@keyframes move{
+100%{
+transform:scale(1.2);
+}
+}
+
+nav{
+display:flex;
+justify-content:space-between;
+padding:20px 10%;
+position:fixed;
+width:100%;
+background:rgba(15,23,42,.8);
+backdrop-filter:blur(10px);
+}
+
+nav ul{
+display:flex;
+list-style:none;
+gap:25px;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+}
+nav a:hover{
+    color:#00e5ff;
+    text-shadow:0 0 10px #00e5ff;
+}
+
+.logo{
+font-size:25px;
+font-weight:bold;
+color:#38bdf8;
+}
+
+.pj{
+    padding-top: 130px;
+}
+.section-title{
+    padding-bottom: 30px;
+    padding-left: 30px;
+}
+
+.project-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:30px;
+}
+
+.project-card{
+    background:#111;
+    border:1px solid #d4af37;
+    border-radius:20px;
+    overflow:hidden;
+    transition:.4s;
+}
+
+.project-card:hover{
+    transform:translateY(-12px);
+    box-shadow:0 0 30px rgba(212,175,55,.4);
+}
+
+.project-card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+}
+
+.project-content{
+    padding:25px;
+}
+
+.project-content h3{
+    color:#d4af37;
+    margin-bottom:10px;
+}
+
+.project-content p{
+    color:#bbb;
+    margin-bottom:20px;
+}
+
+.project-btn{
+    text-decoration:none;
+    background:#d4af37;
+    color:#000;
+    padding:10px 20px;
+    border-radius:30px;
+    font-weight:600;
+}
+
+.ad-box{
+    margin:60px auto; 
+    max-width:900px;
+    height:120px;
+    border:2px dashed #d4af37;
+    border-radius:20px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:24px;
+    color:#d4af37;
+}
+
+
+.menu-btn{
+    font-size:30px;
+    cursor:pointer;
+    color:#d4af37;
+    display:none;
+}
+
+#sideMenu{
+    list-style:none;
+}
+
+@media(max-width:768px){
+
+    .menu-btn{
+        display:block;
+    }
+
+    #sideMenu{
+        position:fixed;
+        top:0;
+        right:-250px;
+        width:250px;
+        height:100vh;
+        background:#111;
+        display:flex;
+        flex-direction:column;
+        padding-top:80px;
+        transition:0.4s;
+        z-index:999;
+    }
+
+    #sideMenu.active{
+        right:0;
+    }
+
+    #sideMenu li{
+        margin:20px;
+    }
+
+    #sideMenu a{
+        color:white;
+        text-decoration:none;
+        font-size:20px;
+    }
+}
+ 
+
+</style>
+<body>
+    <div class="bg-animation"></div>
+
+<nav>
+    <div class="logo">Portfolio</div>
+
+    <div class="menu-btn" onclick="toggleMenu()">
+        ☰
+    </div>
+
+    <ul  id="sideMenu">
+        <li><a href="./potfolio.html">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="./Services.html">Services</a></li>
+        <li><a href="./ProjectsFile.html">Projects</a></li>
+        <li><a href="./ContactUS.html" target="_blank">Contact</a></li>
+    </ul>   
+</nav>
+
+<div class="pj" id="pj">
+
+    <section id="projects">
+    <h2 class="section-title">Featured Projects</h2>
+    
+    <div class="project-grid">
+
+        <div class="project-card">
+            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800" alt="">
+            <div class="project-content">
+                <h3>Trading Dashboard</h3>
+                <p>Modern trading analytics platform with premium UI.</p>
+                <a href="Live Demo.html" class="project-btn" target="_blank">Live Demo</a>
+            </div>
+        </div>
+
+        <div class="project-card">
+            <img src="https://images.unsplash.com/photo-1559028012-481c04fa702d?w=800" alt="">
+            <div class="project-content">
+                <h3>Portfolio Website</h3>
+                <p>Luxury black and gold responsive portfolio design.</p>
+                <a href="./Live Demo3.html" class="project-btn" target="_blank">Live Demo</a>
+            </div>
+        </div>
+
+        <div class="project-card">
+            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=800" alt="">
+            <div class="project-content">
+                <h3>AI Content Studio</h3>
+                <p>AI-powered content creation platform.</p>
+                <a href="./Live Demo2.html" class="project-btn" target="_blank">Live Demo</a>
+            </div>
+        </div>
+
+    </div>
+</section>
+<section class="ad-section">
+    <div class="ad-box">
+        Advertisement Space
+    </div>
+</section>
+</div>
+
+
+<script>
+    
+function toggleMenu() {
+    document.getElementById("sideMenu").classList.toggle("active");
+}
+
+</script>
+</body>
+</html>

@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<style>
+    *{
+padding:0;
+box-sizing:border-box;
+font-family:'Montserrat',sans-serif;
+}
+
+
+html{
+scroll-behavior:smooth;
+}
+ 
+body{
+background:#0f172a;
+color:white;
+overflow-x:hidden;
+}
+
+.bg-animation{
+position:fixed;
+width:100%;
+height:100%;
+background:
+radial-gradient(circle at 20% 20%,#06b6d4 0%,transparent 20%),
+radial-gradient(circle at 80% 80%,#9333ea 0%,transparent 20%);
+z-index:-1;
+animation:move 10s infinite alternate;
+}
+
+@keyframes move{
+100%{
+transform:scale(1.2);
+}
+}
+
+nav{
+display:flex;
+justify-content:space-between;
+padding:20px 10%;
+position:fixed;
+width:100%;
+background:rgba(15,23,42,.8);
+backdrop-filter:blur(10px);
+}
+
+nav ul{
+display:flex;
+list-style:none;
+gap:25px;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+}
+
+nav a:hover{
+    color:#00e5ff;
+    text-shadow:0 0 10px #00e5ff;
+}
+
+.logo{
+font-size:25px;
+font-weight:bold;
+color:#38bdf8;
+}
+
+
+    .premium-card{
+    width:320px;
+    background:#111827;
+    border:2px solid gold;
+    border-radius:25px;
+    padding:25px;
+    text-align:center;
+    position:relative;
+    transition:.5s;
+    overflow:hidden;
+}
+
+.premium-card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 0 30px gold;
+}
+
+
+
+.crown-icon{
+    font-size:60px;
+    color:gold;
+    text-shadow:0 0 20px gold;
+    animation:float 3s infinite ease-in-out;
+}
+
+.image-box img{
+    width:120px;
+    height:120px;
+    border-radius:50%;
+    border:4px solid gold;
+    object-fit:cover;
+}
+
+.premium-card h2{
+    color:white;
+    margin-top:15px;
+}
+
+.premium-card h2{
+    color:gold;
+}
+
+.premium-card p{
+    color:#ccc;
+}
+
+@keyframes float{
+    50%{
+        transform:translateY(-10px);
+    }
+}
+
+/* /2ndcard */
+
+.cards-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:30px;
+    padding:50px;
+}
+
+.premium-card{
+    background:#111827;
+    border:2px solid gold;
+    border-radius:20px;
+    padding:20px;
+    text-align:center;
+    transition:.5s;
+}
+
+.premium-card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 0 25px gold;
+}
+
+
+.menu-btn{
+    display: none !important;
+}
+
+/* btn */
+ .btn{
+    display:inline-block;
+    padding:12px 25px;
+    border:2px solid #FFD700;
+    color:#FFD700;
+    text-decoration:none;
+    border-radius:30px;
+    transition:0.4s;
+}
+.btn:hover{
+    background:#FFD700;
+    color:#000;
+}
+.p-cards{
+    padding-top: 80px;
+}
+
+
+@media screen and (max-width:768px){
+
+    nav{
+        position: relative;
+        z-index: 1000;
+    }
+
+    .menu-btn{
+        display: block !important;
+        font-size: 28px;
+        cursor: pointer;
+    }
+    
+    #navLinks{
+        position: absolute;
+        top: 60px;      /* navbar ke niche */
+        right: 0;
+        width: 220px;
+        background: #111;
+        padding: 15px;
+        display: none;  /* default hidden */
+        z-index: 9999;
+        border-radius: 10px;
+        display: none;
+    }
+
+    #navLinks.show{
+        display: block;
+    }
+
+    #navLinks li{
+        display: block;
+        margin: 15px 0;
+        text-align: left;
+    }
+
+    /* Cards ko niche hi rakhega */
+    .p-cards{
+        margin-top: 20px;
+        position: relative;
+        z-index: 1;
+    }
+}
+
+</style>
+<body>
+
+    <div class="bg-animation"></div>
+
+<nav>
+    <div class="logo">Portfolio</div>
+
+    <div class="menu-btn" onclick="toggleMenu()">
+        ☰
+    </div>
+
+    <ul id="navLinks">
+        <li><a href="./potfolio.html">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="./Services.html">Services</a></li>
+        <li><a href="./ProjectsFile.html">Projects</a></li>
+        <li><a href="./ContactUS.html" target="_blank">Contact</a></li>
+    </ul> 
+   
+</nav>
+
+
+
+<div class="p-cards">
+<section id="about">
+    <div class="cards-container">
+
+        <!-- Card 1 -->
+        <div class="premium-card">
+            <div class="crown-icon">👑</div>
+            <div class="image-box">
+                <img src="./web.jpeg" alt="">
+            </div>
+            <h2>WEB DEVELOPMENT</h2>
+            <p>Modern & Responsive Websites</p>
+            <a href="./Web Development.html" class="btn" target="_blank">Explore →</a>
+        </div>
+
+        <div class="premium-card">
+           <div class="crown-icon">💻</div>
+           <div class="image-box">
+            <img src="./Frontend Developer.jpeg"></div>
+            <H2>FRONTEND DEVELOPER</H2>
+            <p>HTML, CSS, JavaScript Projects</p>
+            <a href="Frontend developer.html" class="btn" target="_blank">Explore →</a>
+        </div>
+
+        <div class="premium-card">
+           <div class="crown-icon">🎨</div>
+            <div class="image-box">
+                <img src="./UIUX Design.jpeg"></div>
+                <h2>UI/UX DESIGN</h2>
+            <p>Creative UI/UX Design Solutions</p>
+            <a href="./UIUX.html" class="btn" target="_blank">Explore →</a>
+        </div>
+
+        <div class="premium-card">
+    <div class="crown-icon">⚛️</div>
+    <div class="image-box">
+        <img src="./React.jpeg"></div>
+        <H2>REACT DEVELOPMENT</H2>
+    <p>Interactive React Applications</p>
+    <a href="./React Development.html" class="btn" target="_blank">Explore →</a>
+</div>
+
+
+<div class="premium-card">
+    <div class="crown-icon">🤖</div>
+    <div class="image-box">
+        <img src="./AI Project.jpeg"></div>
+        <H2>AI PROJECTOR</H2>
+    <p>AI Powered Solutions & Tools</p>
+    <a href="./Ai Projector.html" class="btn" target="_blank">Explore →</a>
+</div>
+
+<div class="premium-card">
+    <div class="crown-icon">🔒</div>
+    <div class="image-box">
+        <img src="./Cyber Security.jpeg"></div>
+        <H2>CYBER SECURITY</H2>
+    <p>Secure & Protected Systems</p>
+    <a href="./CyberSecurity.html" class="btn" target="_blank">Explore →</a>
+</div>
+
+
+<div class="premium-card">
+    <div class="crown-icon">📊</div>
+    <div class="image-box">
+        <img src="./data a.jpg"></div>
+        <H2>DATA ANALYTICS</H2>
+    <p>Data Analysis & Visualization</p>
+    <a href="./Data Analytics.html" class="btn" target="_blank">Explore →</a>
+</div>
+
+
+<div class="premium-card">
+    <div class="crown-icon">📱</div>
+    <div class="image-box">
+        <img src="./Mobile app.jpeg"></div>
+        <H2>MOBILE APP</H2>
+    <p>Mobile App UI Design</p>
+    <a href="./MobileApp.html" class="btn" target="_blank">Explore →</a>
+</div>
+
+        
+        
+    </div>
+</section>
+</div>
+<script>
+    function toggleMenu() {
+    document.getElementById("navLinks").classList.toggle("show");
+}
+
+</script>
+</body>
+</html>

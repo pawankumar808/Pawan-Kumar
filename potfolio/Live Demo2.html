@@ -1,0 +1,1505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Content Studio</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#060b17;
+color:#fff;
+display:flex;
+overflow-x:hidden;
+}
+
+/*SIDEBAR*/
+
+.sidebar{
+width:270px;
+height:100vh;
+position:fixed;
+left:0;
+top:0;
+background:#0b1220;
+padding:30px 20px;
+border-right:1px solid rgba(255,255,255,.08);
+}
+
+.logo{
+font-size:28px;
+font-weight:800;
+color:#7c5cff;
+display:flex;
+align-items:center;
+gap:12px;
+margin-bottom:50px;
+}
+
+.logo i{
+font-size:32px;
+}
+
+.sidebar ul{
+list-style:none;
+}
+
+.sidebar ul li{
+padding:16px;
+margin-bottom:12px;
+border-radius:14px;
+cursor:pointer;
+display:flex;
+align-items:center;
+gap:12px;
+transition:.4s;
+}
+
+.sidebar ul li:hover,
+.sidebar ul li.active{
+background:linear-gradient(
+90deg,
+#7c5cff,
+#5d9cff
+);
+}
+
+.sidebar ul li i{
+font-size:18px;
+}
+
+/* =====================
+MAIN CONTENT
+===================== */
+
+.main-content{
+margin-left:270px;
+width:calc(100% - 270px);
+padding:30px;
+}
+
+/* =====================
+TOPBAR
+===================== */
+
+.topbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:40px;
+}
+
+.search-box input{
+width:350px;
+padding:15px;
+border:none;
+outline:none;
+border-radius:15px;
+background:#121b2f;
+color:#fff;
+}
+
+.top-actions{
+display:flex;
+align-items:center;
+gap:20px;
+}
+
+.top-actions i{
+font-size:22px;
+cursor:pointer;
+}
+
+.profile img{
+width:45px;
+height:45px;
+border-radius:50%;
+border:2px solid #7c5cff;
+}
+
+/* =====================
+HERO
+===================== */
+
+.hero{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:40px 0;
+gap:40px;
+}
+
+.hero-left{
+flex:1;
+}
+
+.hero-left h1{
+font-size:65px;
+line-height:1.2;
+margin-bottom:20px;
+}
+
+.hero-left p{
+font-size:18px;
+color:#b8bfd1;
+max-width:650px;
+margin-bottom:30px;
+}
+
+.hero-buttons{
+display:flex;
+gap:20px;
+}
+
+.generate-btn{
+padding:15px 35px;
+border:none;
+border-radius:50px;
+background:linear-gradient(
+90deg,
+#7c5cff,
+#5d9cff
+);
+color:white;
+font-weight:700;
+cursor:pointer;
+}
+
+.demo-btn{
+padding:15px 35px;
+border:2px solid #7c5cff;
+background:transparent;
+color:white;
+border-radius:50px;
+cursor:pointer;
+}
+
+.hero-right{
+flex:1;
+display:flex;
+justify-content:center;
+}
+
+.hero-card{
+width:350px;
+padding:40px;
+border-radius:25px;
+background:rgba(255,255,255,.05);
+backdrop-filter:blur(20px);
+border:1px solid rgba(255,255,255,.08);
+box-shadow:0 0 50px rgba(124,92,255,.25);
+text-align:center;
+}
+
+.hero-card h1{
+font-size:60px;
+margin:15px 0;
+color:#7c5cff;
+}
+
+/* =====================
+STATS
+===================== */
+
+.stats-grid{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:25px;
+margin-top:40px;
+margin-bottom:60px;
+}
+
+.stat-card{
+background:#121b2f;
+padding:30px;
+border-radius:20px;
+text-align:center;
+transition:.4s;
+}
+
+.stat-card:hover{
+transform:translateY(-10px);
+box-shadow:0 15px 40px rgba(124,92,255,.25);
+}
+
+.stat-card h2{
+font-size:40px;
+color:#7c5cff;
+margin-bottom:10px;
+}
+
+/* =====================
+TOOLS
+===================== */
+
+.tools{
+margin-bottom:70px;
+}
+
+.tools h2{
+margin-bottom:30px;
+font-size:35px;
+}
+
+.tools-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:25px;
+}
+
+.tool-card{
+background:#121b2f;
+padding:35px;
+border-radius:20px;
+transition:.4s;
+}
+
+.tool-card:hover{
+transform:translateY(-10px);
+}
+
+.tool-card i{
+font-size:40px;
+color:#7c5cff;
+margin-bottom:15px;
+}
+
+.tool-card h3{
+margin-bottom:10px;
+}
+
+/* =====================
+GENERATOR
+===================== */
+
+.generator{
+margin-bottom:70px;
+}
+
+.generator h2{
+margin-bottom:25px;
+}
+
+.generator-box{
+background:#121b2f;
+padding:30px;
+border-radius:25px;
+}
+
+.generator-box input,
+.generator-box select{
+width:100%;
+padding:15px;
+margin-bottom:15px;
+background:#0b1220;
+border:none;
+border-radius:12px;
+color:white;
+}
+
+.generate-ai{
+width:100%;
+padding:15px;
+border:none;
+border-radius:12px;
+background:linear-gradient(
+90deg,
+#7c5cff,
+#5d9cff
+);
+color:white;
+font-weight:700;
+cursor:pointer;
+margin-bottom:15px;
+}
+
+.generator-box textarea{
+width:100%;
+height:250px;
+background:#0b1220;
+border:none;
+border-radius:15px;
+padding:15px;
+color:white;
+resize:none;
+}
+
+/* =====================
+ANALYTICS
+===================== */
+
+.analytics{
+margin-bottom:70px;
+}
+
+.analytics-grid{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:25px;
+}
+
+.analytics-card{
+background:#121b2f;
+padding:30px;
+border-radius:20px;
+text-align:center;
+}
+
+.analytics-card h1{
+color:#7c5cff;
+margin-top:15px;
+}
+
+/* =====================
+PROJECTS
+===================== */
+
+.projects{
+margin-bottom:70px;
+}
+
+.project-card{
+background:#121b2f;
+padding:25px;
+margin-bottom:15px;
+border-radius:15px;
+}
+
+/* =====================
+TESTIMONIALS
+===================== */
+
+.review-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:25px;
+margin-top:25px;
+}
+
+.review-card{
+background:#121b2f;
+padding:30px;
+border-radius:20px;
+}
+
+/* =====================
+FOOTER
+===================== */
+
+footer{
+margin-top:60px;
+text-align:center;
+padding:30px;
+color:#a8afc0;
+}
+
+/* =====================
+SCROLLBAR
+===================== */
+
+::-webkit-scrollbar{
+width:8px;
+}
+
+::-webkit-scrollbar-thumb{
+background:#7c5cff;
+border-radius:10px;
+}
+
+/* =====================
+RESPONSIVE
+===================== */
+
+@media(max-width:1200px){
+
+.tools-grid,
+.analytics-grid{
+grid-template-columns:repeat(2,1fr);
+}
+
+.stats-grid{
+grid-template-columns:repeat(2,1fr);
+}
+
+.hero{
+flex-direction:column;
+}
+
+}
+
+@media(max-width:900px){
+
+.sidebar{
+width:80px;
+}
+
+.sidebar span{
+display:none;
+}
+
+.main-content{
+margin-left:80px;
+width:calc(100% - 80px);
+}
+
+.hero-left h1{
+font-size:45px;
+}
+
+}
+
+@media(max-width:700px){
+
+.tools-grid,
+.analytics-grid,
+.review-grid,
+.stats-grid{
+grid-template-columns:1fr;
+}
+
+.search-box{
+display:none;
+}
+
+.hero-left h1{
+font-size:35px;
+}
+
+.hero-buttons{
+flex-direction:column;
+}
+
+.hero-card{
+width:100%;
+}
+
+}
+
+
+.notification{
+position:fixed;
+top:20px;
+right:20px;
+background:linear-gradient(90deg,#7c5cff,#5d9cff);
+padding:15px 25px;
+border-radius:12px;
+font-weight:600;
+z-index:9999;
+transform:translateX(400px);
+transition:.5s;
+}
+
+.notification.show{
+transform:translateX(0);
+}
+
+.show{
+animation:fadeUp .8s ease;
+}
+
+@keyframes fadeUp{
+from{
+opacity:0;
+transform:translateY(40px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+.live-clock{
+position:fixed;
+top:20px;
+left:50%;
+transform:translateX(-50%);
+background:#121b2f;
+padding:10px 20px;
+border-radius:12px;
+z-index:999;
+}
+
+.top-btn{
+position:fixed;
+bottom:20px;
+right:20px;
+padding:15px;
+border:none;
+border-radius:50%;
+background:#7c5cff;
+color:white;
+cursor:pointer;
+display:none;
+z-index:999;
+}
+
+button{
+position:relative;
+overflow:hidden;
+}
+
+.ripple{
+position:absolute;
+width:20px;
+height:20px;
+background:rgba(255,255,255,.5);
+border-radius:50%;
+transform:scale(0);
+animation:ripple .6s linear;
+}
+
+@keyframes ripple{
+to{
+transform:scale(15);
+opacity:0;
+}
+}
+</style>
+<body>
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+<div class="logo">
+<i class="fas fa-robot"></i>
+<span>AI Studio</span>
+</div>
+
+<ul>
+
+<li class="active">
+<i class="fas fa-home"></i>
+<span>Dashboard</span>
+</li>
+
+<li>
+<i class="fas fa-pen"></i>
+<span>AI Writer</span>
+</li>
+
+<li>
+<i class="fas fa-blog"></i>
+<span>Blog Generator</span>
+</li>
+
+<li>
+<i class="fab fa-youtube"></i>
+<span>Script Creator</span>
+</li>
+
+<li>
+<i class="fas fa-image"></i>
+<span>Prompt Builder</span>
+</li>
+
+<li>
+<i class="fas fa-chart-line"></i>
+<span>Analytics</span>
+</li>
+
+<li>
+<i class="fas fa-users"></i>
+<span>Team</span>
+</li>
+
+<li>
+<i class="fas fa-cog"></i>
+<span>Settings</span>
+</li>
+
+</ul>
+
+</div>
+
+<!-- MAIN CONTENT -->
+
+<div class="main-content">
+
+<!-- TOPBAR -->
+
+<div class="topbar">
+
+<div class="search-box">
+<input type="text"
+placeholder="Search templates...">
+</div>
+
+<div class="top-actions">
+
+<i class="fas fa-bell"></i>
+<i class="fas fa-envelope"></i>
+
+<div class="profile">
+<img src="https://i.pravatar.cc/100" alt="">
+</div>
+
+</div>
+
+</div>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div class="hero-left">
+
+<h1>
+Create Amazing Content With AI
+</h1>
+
+<p>
+Generate blogs, YouTube scripts,
+social posts, emails and marketing
+content in seconds.
+</p>
+
+<div class="hero-buttons">
+
+<button class="generate-btn">
+Generate Content
+</button>
+
+<button class="demo-btn">
+Watch Demo
+</button>
+
+</div>
+
+</div>
+
+<div class="hero-right">
+
+<div class="hero-card">
+
+<h4>Today's Output</h4>
+
+<h1>12,540</h1>
+
+<p>AI Contents Generated</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- STATS -->
+
+<section class="stats-grid">
+
+<div class="stat-card">
+<h2>120K+</h2>
+<p>Active Users</p>
+</div>
+
+<div class="stat-card">
+<h2>500K+</h2>
+<p>Generated Contents</p>
+</div>
+
+<div class="stat-card">
+<h2>99%</h2>
+<p>AI Accuracy</p>
+</div>
+
+<div class="stat-card">
+<h2>24/7</h2>
+<p>AI Availability</p>
+</div>
+
+</section>
+
+<!-- TOOLS -->
+
+<section class="tools">
+
+<h2>AI Tools</h2>
+
+<div class="tools-grid">
+
+<div class="tool-card">
+<i class="fas fa-blog"></i>
+<h3>Blog Writer</h3>
+<p>Create SEO blogs instantly.</p>
+</div>
+
+<div class="tool-card">
+<i class="fab fa-youtube"></i>
+<h3>Script Creator</h3>
+<p>Generate viral scripts.</p>
+</div>
+
+<div class="tool-card">
+<i class="fas fa-image"></i>
+<h3>Prompt Builder</h3>
+<p>Create image prompts.</p>
+</div>
+
+<div class="tool-card">
+<i class="fas fa-bullhorn"></i>
+<h3>Ad Copy Writer</h3>
+<p>Generate marketing ads.</p>
+</div>
+
+<div class="tool-card">
+<i class="fas fa-envelope"></i>
+<h3>Email Writer</h3>
+<p>Professional email creator.</p>
+</div>
+
+<div class="tool-card">
+<i class="fas fa-hashtag"></i>
+<h3>Social Media</h3>
+<p>Create trending posts.</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- AI GENERATOR -->
+
+<section class="generator">
+
+<h2>AI Content Generator</h2>
+
+<div class="generator-box">
+
+<input type="text"
+placeholder="Enter Topic...">
+
+<select>
+<option>Blog Post</option>
+<option>YouTube Script</option>
+<option>Instagram Caption</option>
+<option>Email</option>
+<option>Facebook Post</option>
+</select>
+
+<button class="generate-ai">
+Generate Now
+</button>
+
+<textarea
+placeholder="Generated content will appear here...">
+</textarea>
+
+</div>
+
+</section>
+
+<!-- ANALYTICS -->
+
+<section class="analytics">
+
+<h2>Content Analytics</h2>
+
+<div class="analytics-grid">
+
+<div class="analytics-card">
+<h3>Blogs</h3>
+<h1>12.5K</h1>
+</div>
+
+<div class="analytics-card">
+<h3>Scripts</h3>
+<h1>5.8K</h1>
+</div>
+
+<div class="analytics-card">
+<h3>Ads</h3>
+<h1>8.2K</h1>
+</div>
+
+<div class="analytics-card">
+<h3>Posts</h3>
+<h1>15K</h1>
+</div>
+
+</div>
+
+</section>
+
+<!-- PROJECTS -->
+
+<section class="projects">
+
+<h2>Recent Projects</h2>
+
+<div class="project-card">
+AI Marketing Campaign
+</div>
+
+<div class="project-card">
+YouTube Growth Script
+</div>
+
+<div class="project-card">
+Instagram Content Pack
+</div>
+
+</section>
+
+<!-- TESTIMONIALS -->
+
+<section class="testimonials">
+
+<h2>Client Reviews</h2>
+
+<div class="review-grid">
+
+<div class="review-card">
+⭐⭐⭐⭐⭐
+<p>
+Amazing AI content quality.
+</p>
+</div>
+
+<div class="review-card">
+⭐⭐⭐⭐⭐
+<p>
+Saved hours of work.
+</p>
+</div>
+
+<div class="review-card">
+⭐⭐⭐⭐⭐
+<p>
+Best content generator.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+<p>
+© 2026 AI Content Studio
+All Rights Reserved.
+</p>
+
+</footer>
+
+</div>
+
+<script>
+// AI CONTENT GENERATOR
+
+const generateBtn =
+document.querySelector(".generate-ai");
+
+const textarea =
+document.querySelector("textarea");
+
+const topicInput =
+document.querySelector("input");
+
+const contentType =
+document.querySelector("select");
+
+const aiContents = {
+
+"Blog Post":
+`🚀 AI Generated Blog
+
+Artificial Intelligence is transforming
+the digital world. Businesses now use AI
+to automate workflows, improve customer
+experience and increase productivity.
+
+AI tools can generate content, analyze
+data and create personalized experiences.
+
+Conclusion:
+AI is no longer the future; it is the
+present driving innovation everywhere.`,
+
+"YouTube Script":
+`🎬 YouTube Script
+
+Hello everyone!
+
+Today we will explore how AI is changing
+the content creation industry.
+
+Stay until the end because I will reveal
+some powerful AI tools that can save you
+hours of work every week.
+
+Let's begin!`,
+
+"Instagram Caption":
+`🔥 Create smarter content with AI!
+
+Boost engagement 🚀
+Save time ⏰
+Grow faster 📈
+
+#AI #ContentCreator #Marketing`,
+
+"Email":
+`Subject: AI Content Creation
+
+Hello,
+
+We are excited to introduce our new AI
+content solution designed to save time
+and improve productivity.
+
+Best Regards`,
+
+"Facebook Post":
+`📢 New AI Content Studio is Live!
+
+Generate blogs, captions, ads and scripts
+within seconds.
+
+Start creating smarter content today.`
+};
+
+generateBtn.addEventListener("click",()=>{
+
+const selected =
+contentType.value;
+
+textarea.value =
+aiContents[selected];
+
+showNotification(
+"🤖 Content Generated Successfully"
+);
+
+});
+
+// =======================================
+// LIVE NOTIFICATION SYSTEM
+// =======================================
+
+function showNotification(text){
+
+const notification =
+document.createElement("div");
+
+notification.className =
+"notification";
+
+notification.innerHTML = text;
+
+document.body.appendChild(
+notification
+);
+
+setTimeout(()=>{
+
+notification.classList.add("show");
+
+},100);
+
+setTimeout(()=>{
+
+notification.remove();
+
+},3500);
+
+}
+
+// =======================================
+// AUTO NOTIFICATIONS
+// =======================================
+
+const notifications = [
+
+"🚀 New AI template added",
+
+"📈 User engagement increased",
+
+"🤖 AI generated content",
+
+"🔥 Trending content detected",
+
+"💎 Premium content unlocked",
+
+"⚡ Analytics updated"
+
+];
+
+setInterval(()=>{
+
+showNotification(
+
+notifications[
+Math.floor(
+Math.random() *
+notifications.length
+)
+]
+
+);
+
+},15000);
+
+// =======================================
+// ANIMATED COUNTERS
+// =======================================
+
+const counters =
+document.querySelectorAll(
+".stat-card h2"
+);
+
+counters.forEach(counter=>{
+
+const original =
+counter.innerText;
+
+const target =
+parseInt(
+original.replace(/\D/g,'')
+);
+
+let count = 0;
+
+function updateCounter(){
+
+if(count < target){
+
+count +=
+Math.ceil(target / 60);
+
+counter.innerText =
+count.toLocaleString();
+
+requestAnimationFrame(
+updateCounter
+);
+
+}else{
+
+counter.innerText =
+original;
+
+}
+
+}
+
+updateCounter();
+
+});
+
+// =======================================
+// HERO TYPING EFFECT
+// =======================================
+
+const heroTitle =
+document.querySelector(
+".hero-left h1"
+);
+
+const words = [
+
+"Create Amazing Content With AI",
+
+"Generate Blogs In Seconds",
+
+"Write Viral Social Posts",
+
+"Build Marketing Content Fast"
+
+];
+
+let wordIndex = 0;
+
+setInterval(()=>{
+
+heroTitle.style.opacity = "0";
+
+setTimeout(()=>{
+
+heroTitle.innerHTML =
+words[wordIndex];
+
+heroTitle.style.opacity =
+"1";
+
+wordIndex++;
+
+if(wordIndex >= words.length){
+
+wordIndex = 0;
+
+}
+
+},500);
+
+},4000);
+
+// =======================================
+// PROJECT AUTO UPDATE
+// =======================================
+
+const projectCards =
+document.querySelectorAll(
+".project-card"
+);
+
+const projects = [
+
+"AI Marketing Campaign",
+
+"YouTube Growth Strategy",
+
+"Instagram Viral Pack",
+
+"Facebook Ads Campaign",
+
+"Email Funnel Project",
+
+"AI Blog Automation"
+
+];
+
+setInterval(()=>{
+
+projectCards.forEach(card=>{
+
+card.innerHTML =
+
+projects[
+Math.floor(
+Math.random() *
+projects.length
+)
+];
+
+});
+
+},8000);
+
+// =======================================
+// SEARCH FUNCTION
+// =======================================
+
+const searchInput =
+document.querySelector(
+".search-box input"
+);
+
+const toolCards =
+document.querySelectorAll(
+".tool-card"
+);
+
+searchInput.addEventListener(
+"keyup",
+()=>{
+
+let value =
+searchInput.value
+.toLowerCase();
+
+toolCards.forEach(card=>{
+
+let text =
+card.innerText
+.toLowerCase();
+
+if(text.includes(value)){
+
+card.style.display =
+"block";
+
+}else{
+
+card.style.display =
+"none";
+
+}
+
+});
+
+});
+
+// =======================================
+// SCROLL ANIMATION
+// =======================================
+
+const observer =
+new IntersectionObserver(
+
+(entries)=>{
+
+entries.forEach(entry=>{
+
+if(entry.isIntersecting){
+
+entry.target.classList.add(
+"show"
+);
+
+}
+
+});
+
+},
+{
+threshold:0.2
+}
+
+);
+
+document
+.querySelectorAll(
+".tool-card,.stat-card,.analytics-card,.review-card,.project-card"
+)
+.forEach(item=>{
+
+observer.observe(item);
+
+});
+
+// =======================================
+// AI SUGGESTION BOX
+// =======================================
+
+const suggestions = [
+
+"Write a travel blog",
+
+"Create YouTube script",
+
+"Generate marketing email",
+
+"Create Instagram caption",
+
+"Generate Facebook ad",
+
+"Write business proposal"
+
+];
+
+setInterval(()=>{
+
+if(topicInput.value === ""){
+
+topicInput.placeholder =
+
+suggestions[
+Math.floor(
+Math.random() *
+suggestions.length
+)
+];
+
+}
+
+},3000);
+
+// =======================================
+// BUTTON RIPPLE EFFECT
+// =======================================
+
+const buttons =
+document.querySelectorAll(
+"button"
+);
+
+buttons.forEach(btn=>{
+
+btn.addEventListener(
+"click",
+function(e){
+
+const ripple =
+document.createElement(
+"span"
+);
+
+ripple.classList.add(
+"ripple"
+);
+
+const rect =
+this.getBoundingClientRect();
+
+ripple.style.left =
+e.clientX - rect.left +
+"px";
+
+ripple.style.top =
+e.clientY - rect.top +
+"px";
+
+this.appendChild(
+ripple
+);
+
+setTimeout(()=>{
+
+ripple.remove();
+
+},600);
+
+});
+
+});
+
+// =======================================
+// LIVE CLOCK
+// =======================================
+
+const clock =
+document.createElement(
+"div"
+);
+
+clock.className =
+"live-clock";
+
+document.body.appendChild(
+clock
+);
+
+function updateClock(){
+
+const now =
+new Date();
+
+clock.innerHTML =
+now.toLocaleTimeString();
+
+}
+
+setInterval(
+updateClock,
+1000
+);
+
+// =======================================
+// PAGE LOADER EFFECT
+// =======================================
+
+window.addEventListener(
+"load",
+()=>{
+
+document.body.style.opacity =
+"0";
+
+setTimeout(()=>{
+
+document.body.style.transition =
+"1s";
+
+document.body.style.opacity =
+"1";
+
+},100);
+
+});
+
+// =======================================
+// TOP BUTTON
+// =======================================
+
+const topBtn =
+document.createElement(
+"button"
+);
+
+topBtn.innerHTML = "⬆";
+
+topBtn.className =
+"top-btn";
+
+document.body.appendChild(
+topBtn
+);
+
+window.addEventListener(
+"scroll",
+()=>{
+
+if(window.scrollY > 300){
+
+topBtn.style.display =
+"block";
+
+}else{
+
+topBtn.style.display =
+"none";
+
+}
+
+});
+
+topBtn.addEventListener(
+"click",
+()=>{
+
+window.scrollTo({
+
+top:0,
+behavior:"smooth"
+
+});
+
+});
+
+// =======================================
+// TITLE ANIMATION
+// =======================================
+
+const titles = [
+
+"🤖 AI Content Studio",
+
+"🚀 Generate Content Fast",
+
+"🔥 AI Marketing Platform",
+
+"📈 Grow With AI"
+
+];
+
+let titleIndex = 0;
+
+setInterval(()=>{
+
+document.title =
+titles[titleIndex];
+
+titleIndex++;
+
+if(titleIndex >=
+titles.length){
+
+titleIndex = 0;
+
+}
+
+},3000);
+</script>
+
+</body>
+</html>

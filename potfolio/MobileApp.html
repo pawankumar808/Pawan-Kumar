@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NeoShop Premium Store</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+ <style>
+    *{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#060816;
+    color:#fff;
+    min-height:100vh;
+    padding-bottom:90px;
+}
+
+/* APP */
+.app{
+    max-width:500px;
+    margin:auto;
+    padding:20px;
+}
+
+/* HEADER */
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:25px;
+}
+
+.profile{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.profile img{
+    width:55px;
+    height:55px;
+    border-radius:50%;
+    border:2px solid #9d4edd;
+}
+
+.profile h3{
+    font-size:20px;
+}
+
+.profile p{
+    color:#a1a1aa;
+    font-size:14px;
+}
+
+.menu-btn{
+    width:45px;
+    height:45px;
+    border:none;
+    border-radius:50%;
+    cursor:pointer;
+    background:#141a2f;
+    color:white;
+    font-size:18px;
+}
+
+/* SEARCH */
+.search-box{
+    display:flex;
+    gap:10px;
+    margin-bottom:25px;
+}
+
+.search-box input{
+    flex:1;
+    border:none;
+    outline:none;
+    padding:15px;
+    border-radius:15px;
+    background:#141a2f;
+    color:white;
+    font-size:15px;
+}
+
+.search-box button{
+    width:55px;
+    border:none;
+    border-radius:15px;
+    background:linear-gradient(135deg,#8b5cf6,#d946ef);
+    color:white;
+    cursor:pointer;
+}
+
+/* TITLES */
+.section-title{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:15px;
+}
+
+.section-title span{
+    color:#b084ff;
+    cursor:pointer;
+}
+
+/* CATEGORY */
+.category-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:12px;
+    margin-bottom:25px;
+}
+
+.category-card{
+    background:#111827;
+    border-radius:18px;
+    padding:18px 10px;
+    text-align:center;
+    transition:.3s;
+    cursor:pointer;
+}
+
+.category-card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 0 25px rgba(157,78,221,.4);
+}
+
+.category-card i{
+    font-size:24px;
+    margin-bottom:10px;
+    color:#c77dff;
+}
+
+.category-card span{
+    display:block;
+    font-size:13px;
+}
+
+/* PRODUCTS */
+.products{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+    margin-bottom:25px;
+}
+
+.product-card{
+    position:relative;
+    background:#111827;
+    border-radius:20px;
+    padding:15px;
+    overflow:hidden;
+    transition:.3s;
+}
+
+.product-card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 0 35px rgba(157,78,221,.35);
+}
+
+.product-card img{
+    width:100%;
+    height:150px;
+    object-fit:cover;
+    border-radius:15px;
+    margin-bottom:12px;
+}
+
+.product-card h3{
+    font-size:16px;
+    margin-bottom:8px;
+}
+
+.product-card p{
+    color:#c77dff;
+    font-weight:600;
+}
+
+.wishlist{
+    position:absolute;
+    top:12px;
+    right:12px;
+    width:35px;
+    height:35px;
+    border:none;
+    border-radius:50%;
+    background:rgba(255,255,255,.1);
+    color:white;
+    cursor:pointer;
+    backdrop-filter:blur(10px);
+}
+
+/* OFFER */
+.offer-banner{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:linear-gradient(
+    135deg,
+    #6d28d9,
+    #9333ea,
+    #c026d3);
+    padding:25px;
+    border-radius:25px;
+    margin-bottom:20px;
+}
+
+.offer-banner h2{
+    margin-bottom:8px;
+}
+
+.offer-banner p{
+    margin-bottom:15px;
+    opacity:.9;
+}
+
+.shop-btn{
+    border:none;
+    padding:12px 22px;
+    border-radius:30px;
+    background:white;
+    color:#6d28d9;
+    font-weight:700;
+    cursor:pointer;
+}
+
+.gift{
+    font-size:70px;
+}
+
+/* BOTTOM NAV */
+.bottom-nav{
+    position:fixed;
+    bottom:0;
+    left:0;
+    width:100%;
+    height:75px;
+    background:#0b1020;
+    display:flex;
+    justify-content:space-around;
+    align-items:center;
+    border-top:1px solid rgba(255,255,255,.05);
+}
+
+.bottom-nav a{
+    color:#888;
+    text-decoration:none;
+    font-size:22px;
+    transition:.3s;
+}
+
+.bottom-nav a.active{
+    color:#a855f7;
+}
+
+.bottom-nav a:hover{
+    color:#c77dff;
+}
+
+/* GLASS EFFECT */
+.product-card,
+.category-card,
+.search-box input,
+.menu-btn{
+    backdrop-filter:blur(12px);
+}
+
+/* MOBILE */
+@media(max-width:480px){
+
+    .category-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .products{
+        grid-template-columns:1fr;
+    }
+
+    .gift{
+        font-size:50px;
+    }
+
+}
+ </style>
+</head>
+<body>
+
+<div class="app">
+
+    <!-- HEADER -->
+    <header class="header">
+
+        <div class="profile">
+            <img src="https://i.pravatar.cc/100" alt="">
+            <div>
+                <h3>Hello, Alex</h3>
+                <p>Good Morning 👋</p>
+            </div>
+        </div>
+
+        <button class="menu-btn">
+            <i class="fas fa-sliders-h"></i>
+        </button>
+
+    </header>
+
+    <!-- SEARCH -->
+    <div class="search-box">
+        <input
+        type="text"
+        id="searchInput"
+        placeholder="Search anything...">
+
+        <button>
+            <i class="fas fa-search"></i>
+        </button>
+    </div>
+
+    <!-- CATEGORIES -->
+    <section class="categories">
+
+        <div class="section-title">
+            <h2>Categories</h2>
+            <span>View All</span>
+        </div>
+
+        <div class="category-grid">
+
+            <div class="category-card">
+                <i class="fas fa-star"></i>
+                <span>Popular</span>
+            </div>
+
+            <div class="category-card">
+                <i class="fas fa-laptop"></i>
+                <span>Electronics</span>
+            </div>
+
+            <div class="category-card">
+                <i class="fas fa-shirt"></i>
+                <span>Fashion</span>
+            </div>
+
+            <div class="category-card">
+                <i class="fas fa-house"></i>
+                <span>Home</span>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- PRODUCTS -->
+    <section>
+
+        <div class="section-title">
+            <h2>Popular Product</h2>
+            <span>View All</span>
+        </div>
+
+        <div class="products">
+
+            <!-- PRODUCT 1 -->
+            <div class="product-card">
+
+                <button class="wishlist">
+                    <i class="far fa-heart"></i>
+                </button>
+
+                <img
+                src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500"
+                alt="">
+
+                <h3>Wireless Headphone</h3>
+
+                <p>$59.99</p>
+                <button onclick="addToCart(1)" class="shop-btn">Add To Cart</button>
+
+            </div>
+
+            <!-- PRODUCT 2 -->
+            <div class="product-card">
+
+                <button class="wishlist">
+                    <i class="far fa-heart"></i>
+                </button>
+
+                <img
+                src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=500"
+                alt="">
+
+                <h3>Smart Watch</h3>
+
+                <p>$89.99</p>
+                <button onclick="addToCart(2)" class="shop-btn">Add To Cart</button>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- OFFER BANNER -->
+    <section class="offer-banner">
+
+        <div>
+
+            <h2>Get 20% OFF</h2>
+
+            <p>On your first order</p>
+
+            <button class="shop-btn">
+                Shop Now
+            </button>
+
+        </div>
+
+        <div class="gift">
+            🎁
+        </div>
+
+    </section>
+
+</div>
+
+<!-- BOTTOM NAVIGATION -->
+<nav class="bottom-nav">
+
+    <a href="./MobileApp.html" class="active">
+        <i class="fas fa-house"></i>
+    </a>
+
+    <a href="./ProductsCard.html">
+        <i class="fas fa-table-cells"></i>
+    </a>
+
+    <a href="./ProductsCard2.html">
+        <i class="fas fa-cart-shopping"></i>
+    </a>
+
+    <a href="./ProductsCard3.html">
+        <i class="fas fa-user"></i>
+    </a>
+
+</nav>
+
+<script>
+    // ==========================
+// PRODUCT DATA
+// ==========================
+
+const products = [
+{
+    id:1,
+    name:"Wireless Headphone",
+    price:59.99,
+    category:"electronics"
+},
+{
+    id:2,
+    name:"Smart Watch",
+    price:89.99,
+    category:"electronics"
+},
+{
+    id:3,
+    name:"Nike Shoes",
+    price:129.99,
+    category:"fashion"
+},
+{
+    id:4,
+    name:"Gaming Mouse",
+    price:39.99,
+    category:"electronics"
+}
+];
+
+// ==========================
+// SEARCH
+// ==========================
+
+const searchInput =
+document.getElementById("searchInput");
+
+if(searchInput){
+
+searchInput.addEventListener("keyup",()=>{
+
+const value =
+searchInput.value.toLowerCase();
+
+const cards =
+document.querySelectorAll(".product-card");
+
+cards.forEach(card=>{
+
+const text =
+card.innerText.toLowerCase();
+
+if(text.includes(value)){
+card.style.display="block";
+}
+else{
+card.style.display="none";
+}
+
+});
+
+});
+}
+
+// ==========================
+// WISHLIST
+// ==========================
+
+const wishlistBtns =
+document.querySelectorAll(".wishlist");
+
+wishlistBtns.forEach(btn=>{
+
+btn.addEventListener("click",()=>{
+
+const icon =
+btn.querySelector("i");
+
+icon.classList.toggle("fas");
+icon.classList.toggle("far");
+
+if(icon.classList.contains("fas")){
+
+icon.style.color="#ff4d6d";
+
+}
+else{
+
+icon.style.color="#fff";
+
+}
+
+});
+
+});
+
+// ==========================
+// CART SYSTEM
+// ==========================
+
+let cart =
+JSON.parse(localStorage.getItem("cart")) || [];
+
+function addToCart(id){
+
+const product =
+products.find(item=>item.id===id);
+
+cart.push(product);
+
+localStorage.setItem(
+"cart",
+JSON.stringify(cart)
+);
+
+alert(product.name + " Added To Cart");
+
+updateCartCount();
+
+}
+
+// ==========================
+// CART COUNT
+// ==========================
+
+function updateCartCount(){
+
+const cartCount =
+document.getElementById("cartCount");
+
+if(cartCount){
+
+cartCount.innerText =
+cart.length;
+
+}
+
+}
+
+updateCartCount();
+
+// ==========================
+// CATEGORY FILTER
+// ==========================
+
+const categoryCards =
+document.querySelectorAll(".category-card");
+
+categoryCards.forEach(card=>{
+
+card.addEventListener("click",()=>{
+
+const text =
+card.innerText.toLowerCase();
+
+const productsUI =
+document.querySelectorAll(".product-card");
+
+productsUI.forEach(product=>{
+
+const content =
+product.innerText.toLowerCase();
+
+if(
+text.includes("popular")
+){
+
+product.style.display="block";
+
+}
+else if(
+content.includes(text)
+){
+
+product.style.display="block";
+
+}
+else{
+
+product.style.display="none";
+
+}
+
+});
+
+});
+
+});
+
+// ==========================
+// OFFER BUTTON
+// ==========================
+
+const offerBtn =
+document.querySelector(".shop-btn");
+
+if(offerBtn){
+
+offerBtn.addEventListener("click",()=>{
+
+alert(
+"🎉 Congratulations! 20% Discount Applied."
+);
+
+});
+
+}
+
+// ==========================
+// PRODUCT CARD ANIMATION
+// ==========================
+
+const cards =
+document.querySelectorAll(".product-card");
+
+cards.forEach(card=>{
+
+card.addEventListener("mouseenter",()=>{
+
+card.style.transform =
+"translateY(-10px) scale(1.02)";
+
+});
+
+card.addEventListener("mouseleave",()=>{
+
+card.style.transform =
+"translateY(0) scale(1)";
+
+});
+
+});
+
+// ==========================
+// PAGE LOAD MESSAGE
+// ==========================
+
+window.addEventListener("load",()=>{
+
+console.log(
+"NeoShop Premium Store Loaded Successfully 🚀"
+);
+
+});
+</script>
+
+</body>
+</html>

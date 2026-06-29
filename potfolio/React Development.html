@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Akash | React Developer</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI,sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:
+radial-gradient(circle at 20% 20%, rgba(0,229,255,.15), transparent 25%),
+radial-gradient(circle at 80% 30%, rgba(140,82,255,.15), transparent 25%),
+radial-gradient(circle at 50% 80%, rgba(255,0,150,.10), transparent 30%),
+#080b14;
+
+color:white;
+overflow-x:hidden;
+position:relative;
+}
+
+body::before{
+content:"";
+position:fixed;
+inset:0;
+background-image:
+linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
+linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+background-size:40px 40px;
+pointer-events:none;
+}
+nav{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 8%;
+background:rgba(0,0,0,.5);
+backdrop-filter:blur(15px);
+z-index:1000;
+}
+
+.logo{
+font-size:28px;
+font-weight:bold;
+color:#00e5ff;
+}
+
+nav ul{
+display:flex;
+gap:25px;
+list-style:none;
+}
+
+nav ul li a{
+color:white;
+text-decoration:none;
+transition:.3s;
+}
+
+nav ul li a:hover{
+color:#00e5ff;
+}
+
+.menu{
+display:none;
+font-size:30px;
+cursor:pointer;
+}
+
+.hero{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+position:relative;
+overflow:hidden;
+}
+
+.hero::before{
+content:"";
+position:absolute;
+width:500px;
+height:500px;
+background:#00e5ff;
+filter:blur(180px);
+opacity:.15;
+border-radius:50%;
+top:-150px;
+left:-150px;
+}
+
+.hero::after{
+content:"";
+position:absolute;
+width:500px;
+height:500px;
+background:#8c52ff;
+filter:blur(180px);
+opacity:.15;
+border-radius:50%;
+bottom:-150px;
+right:-150px;
+}
+
+.hero-content h1{
+font-size:4rem;
+margin-bottom:20px;
+}
+
+.hero-content span{
+color:#00e5ff;
+}
+
+.hero-content p{
+max-width:700px;
+margin:auto;
+font-size:18px;
+color:#ccc;
+}
+
+.btn{
+display:inline-block;
+margin-top:30px;
+padding:14px 35px;
+background:#00e5ff;
+color:#000;
+border-radius:30px;
+text-decoration:none;
+font-weight:bold;
+transition:.3s;
+}
+
+.btn:hover{
+transform:translateY(-4px);
+}
+
+section{
+padding:100px 8%;
+}
+
+.title{
+text-align:center;
+font-size:2.5rem;
+margin-bottom:50px;
+color:#00e5ff;
+}
+
+.about{
+text-align:center;
+max-width:900px;
+margin:auto;
+font-size:18px;
+line-height:1.8;
+}
+
+.skills-grid,
+.project-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+}
+
+.card{
+background:#12121b;
+padding:30px;
+border-radius:20px;
+text-align:center;
+transition:.4s;
+border:1px solid #222;
+}
+
+.card:hover{
+transform:translateY(-10px);
+box-shadow:0 0 20px #00e5ff50;
+}
+
+.card i{
+font-size:40px;
+color:#00e5ff;
+margin-bottom:15px;
+}
+
+.contact-box{
+max-width:700px;
+margin:auto;
+}
+
+input,
+textarea{
+width:100%;
+padding:15px;
+margin-bottom:15px;
+border:none;
+border-radius:10px;
+background:#161622;
+color:white;
+}
+
+textarea{
+height:150px;
+resize:none;
+}
+
+footer{
+text-align:center;
+padding:30px;
+background:#111;
+margin-top:50px;
+}
+
+.socials{
+margin-top:20px;
+display:flex;
+justify-content:center;
+gap:20px;
+}
+
+.socials a{
+color:#00e5ff;
+font-size:24px;
+}
+
+@media(max-width:768px){
+
+.menu{
+display:block;
+}
+
+nav ul{
+display:none;
+position:absolute;
+top:75px;
+right:20px;
+background:#111;
+padding:20px;
+border-radius:15px;
+flex-direction:column;
+width:220px;
+}
+
+nav ul.active{
+display:flex;
+}
+
+.hero-content h1{
+font-size:2.5rem;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+
+<div class="logo">Pawan.kumar</div>
+
+<ul id="navLinks">
+<li><a href="#home">Home</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#skills">Skills</a></li>
+<li><a href="#projects">Projects</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+
+<div class="menu" id="menuBtn">
+<i class="fa-solid fa-bars"></i>
+</div>
+
+</nav>
+
+<section class="hero" id="home">
+
+<div class="hero-content">
+
+<h1>Hi, I'm <span>Pawan</span></h1>
+
+<h2>React Developer</h2>
+
+<p>
+I create modern, responsive and high-performance web applications using HTML, CSS, JavaScript and React.
+</p>
+
+<a href="#contact" class="btn">Hire Me</a>
+
+</div>
+
+</section>
+
+<section id="about">
+
+<h2 class="title">About Me</h2>
+
+<div class="about">
+Passionate Frontend Developer focused on creating beautiful user experiences and responsive websites. Skilled in HTML, CSS, JavaScript, React and modern UI design.
+</div>
+
+</section>
+
+<section id="skills">
+
+<h2 class="title">Skills</h2>
+
+<div class="skills-grid">
+
+<div class="card">
+<i class="fa-brands fa-html5"></i>
+<h3>HTML5</h3>
+</div>
+
+<div class="card">
+<i class="fa-brands fa-css3-alt"></i>
+<h3>CSS3</h3>
+</div>
+
+<div class="card">
+<i class="fa-brands fa-js"></i>
+<h3>JavaScript</h3>
+</div>
+
+<div class="card">
+<i class="fa-brands fa-react"></i>
+<h3>React</h3>
+</div>
+
+<div class="card">
+<i class="fa-brands fa-github"></i>
+<h3>GitHub</h3>
+</div>
+
+<div class="card">
+<i class="fa-solid fa-mobile-screen"></i>
+<h3>Responsive Design</h3>
+</div>
+
+</div>
+
+</section>
+
+<section id="projects">
+
+<h2 class="title">Projects</h2>
+
+<div class="project-grid">
+
+<div class="card">
+<h3>E-Commerce Website</h3>
+<p>Modern online shopping platform.</p>
+</div>
+
+<div class="card">
+<h3>Portfolio Website</h3>
+<p>Personal portfolio design.</p>
+</div>
+
+<div class="card">
+<h3>Dashboard UI</h3>
+<p>Admin dashboard interface.</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="contact">
+
+<h2 class="title">Contact Me</h2>
+
+<div class="contact-box">
+
+<input type="text" placeholder="Your Name">
+
+<input type="email" placeholder="Your Email">
+
+<textarea placeholder="Your Message"></textarea>
+
+<button class="btn" onclick="sendMessage()">
+Send Message
+</button>
+
+</div>
+
+</section>
+
+<footer>
+
+<h3>Pawan.Kumar</h3>
+
+<div class="socials">
+
+<a href="#"><i class="fa-brands fa-github"></i></a>
+
+<a href="#"><i class="fa-brands fa-linkedin"></i></a>
+
+<a href="#"><i class="fa-brands fa-instagram"></i></a>
+
+</div>
+
+<p style="margin-top:20px">
+© 2026 All Rights Reserved
+</p>
+
+</footer>
+
+<script>
+
+const menuBtn=document.getElementById("menuBtn");
+const navLinks=document.getElementById("navLinks");
+
+menuBtn.addEventListener("click",()=>{
+navLinks.classList.toggle("active");
+});
+
+function sendMessage(){
+alert("Message Sent Successfully!");
+}
+
+</script>
+
+</body>
+</html>
